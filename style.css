@@ -89,16 +89,12 @@ summary{cursor:pointer;font-weight:600}
 footer{background:var(--ink);color:#8fa1b3;font-size:14px;padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer a{color:#c9d3dd}
-.prog{position:fixed;right:18px;bottom:18px;z-index:15;display:flex;align-items:center;gap:10px;background:#1a2430;border:2px solid #3a4652;color:#e8edf2;border-radius:12px;padding:10px 16px 10px 12px;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
-.prog:hover{border-color:#6b7f95}
-.prog .pbtn{width:26px;height:26px;border-radius:50%;background:linear-gradient(#e8ecef,#9aa4ad);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 1px 0 #000;display:grid;place-items:center}
-.prog .pled{width:10px;height:10px;border-radius:50%;background:#5a2326;box-shadow:inset 0 0 2px #000}
-.prog.on .pled{background:var(--red);box-shadow:0 0 10px 2px var(--red)}
-.prog.hint{animation:nudge 2.6s ease-in-out 1.5s 3}
-@keyframes nudge{0%,100%{transform:none}10%{transform:translateY(-6px)}20%{transform:none}30%{transform:translateY(-3px)}40%{transform:none}}
-@media(prefers-reduced-motion:reduce){.prog.hint{animation:none}}
-@media(max-width:640px){.prog{right:12px;bottom:12px;padding:8px 12px 8px 10px;font-size:13px}}
-footer{padding-bottom:84px}
-.toast{visibility:hidden;position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(120px);background:#111b25;color:#e8edf2;border:1px solid var(--line);padding:12px 18px;border-radius:10px;font-size:15px;transition:transform .3s;z-index:20;max-width:90vw}
+.prog{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid #4a5a6c;color:#c9d3dd;border-radius:9px;padding:8px 14px;font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.5px;cursor:pointer}
+.prog:hover{border-color:#8fa1b3;color:#fff}
+.prog .pled{width:10px;height:10px;border-radius:50%;background:#6a2a2d;animation:pblink 2.4s ease-in-out infinite}
+.prog.on .pled{background:var(--red);box-shadow:0 0 10px 2px var(--red);animation:none}
+@keyframes pblink{0%,70%,100%{background:#6a2a2d;box-shadow:none}80%{background:var(--red);box-shadow:0 0 8px var(--red)}}
+@media(prefers-reduced-motion:reduce){.prog .pled{animation:none}}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111b25;color:#e8edf2;border:1px solid var(--line);padding:12px 18px;border-radius:10px;font-size:15px;transition:transform .3s;z-index:20;max-width:90vw}
 .toast.show{visibility:visible;transform:translateX(-50%) translateY(0)}
 .legal{font-size:12.5px;color:#6f8296;margin-top:6px}

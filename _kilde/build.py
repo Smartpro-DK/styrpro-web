@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '3'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '4'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -28,8 +28,8 @@ FOOT = '''<footer><div class="wrap">
 <div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
 <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
 <div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
-<button class="prog hint" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pbtn"><span class="pled"></span></span>PROG</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js?v=__V__"></script>
 </body></html>
