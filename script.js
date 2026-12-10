@@ -58,6 +58,7 @@
     'Okay. Vi slukker den for dig.'
   ];
   if(prog) prog.addEventListener('click',function(){
+    prog.classList.remove('hint');
     var on=!prog.classList.contains('on');
     if(n>=3){ on=false; }
     prog.classList.toggle('on',on);
