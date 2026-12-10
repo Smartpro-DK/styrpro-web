@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vejledning · StyrPro</title>
+<meta name="claude:search" content="Hjemmeside for StyrPro, en kommende iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg. Mørk forside med en lille animeret busmonitor og en lampe man kan tænde, funktionsoversigt, testertilmelding, vejledning, support og privatlivspolitik.">
+<meta name="description" content="Sådan kommer du i gang med StyrPro.">
+<meta name="theme-color" content="#0f1720">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./"><span class="led"></span>StyrPro</a>
+<nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html" aria-current="page">Vejledning</a><a href="support.html">Support</a><a href="./#tester">Bliv tester</a></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Vejledning</h1><p>Kom i gang med StyrPro. Vejledningen bliver udbygget, efterhånden som appen bliver færdig.</p></div></div>
+<section><div class="wrap prose">
+<p class="note">StyrPro er under udvikling. Det, der står her, beskriver første testversion og kan ændre sig undervejs.</p>
+<h2>1. Før du starter</h2>
+<ul>
+<li>iPhone eller iPad med en nyere iOS/iPadOS.</li>
+<li>Et KNX IP-interface eller en IP-router på samme netværk som telefonen.</li>
+<li>Eksport af projektet fra ETS6 eller ETS5 som .knxproj.</li>
+<li>Er projektet beskyttet med adgangskode i ETS, skal du bruge den ved import.</li>
+</ul>
+<h2>2. Importér ETS-projektet</h2>
+<ol>
+<li>Læg .knxproj-filen i Filer på telefonen, fx via iCloud Drive, OneDrive eller AirDrop.</li>
+<li>Åbn StyrPro og vælg Nyt anlæg, Importér fra ETS.</li>
+<li>Vælg filen. Gruppeadresser, navne og datapunkttyper bliver hentet ind.</li>
+</ol>
+<p>Projektfilen bliver på telefonen. Den bliver ikke sendt nogen steder hen.</p>
+<h2>3. Forbind til anlægget</h2>
+<ol>
+<li>Gå på det netværk, hvor IP-interfacet sidder.</li>
+<li>StyrPro søger efter interfaces. Vælg det rigtige, eller skriv IP-adressen ind.</li>
+<li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar ja, ellers kan appen ikke finde interfacet.</li>
+</ol>
+<h2>4. Test gruppeadresserne</h2>
+<ul>
+<li>Vælg en adresse og send en værdi, eller læs den aktuelle status.</li>
+<li>Marker adressen som OK eller fejl, og skriv en kort note ved fejl.</li>
+<li>Du kan filtrere på hovedgruppe, rum eller status, så du kan arbejde etage for etage.</li>
+</ul>
+<h2>5. Busmonitor</h2>
+<p>Busmonitoren viser telegrammerne live med navne fra projektet. Filtrér på gruppeadresse eller fysisk adresse, når du leder efter en bestemt afsender.</p>
+<h2>6. Testprotokol</h2>
+<p>Når testen er færdig, laver StyrPro en protokol som PDF med anlæg, dato, hvem der har testet, og resultatet pr. adresse. Den kan sendes direkte fra appen.</p>
+<h2>Kendte begrænsninger i første version</h2>
+<ul>
+<li>KNX Secure er ikke understøttet endnu.</li>
+<li>Appen bruger tunneling. Routing kommer senere.</li>
+</ul>
+</div></section>
+<footer><div class="wrap">
+<div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
+<a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<button class="prog" id="prog" type="button" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>

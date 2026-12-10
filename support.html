@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · StyrPro</title>
+<meta name="claude:search" content="Hjemmeside for StyrPro, en kommende iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg. Mørk forside med en lille animeret busmonitor og en lampe man kan tænde, funktionsoversigt, testertilmelding, vejledning, support og privatlivspolitik.">
+<meta name="description" content="Support til StyrPro.">
+<meta name="theme-color" content="#0f1720">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./"><span class="led"></span>StyrPro</a>
+<nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html">Vejledning</a><a href="support.html" aria-current="page">Support</a><a href="./#tester">Bliv tester</a></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Support</h1><p>Spørgsmål, fejl eller forslag til StyrPro.</p></div></div>
+<section><div class="wrap prose">
+<h2>Kontakt</h2>
+<p>Skriv til <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>. Vi svarer normalt inden for to hverdage.</p>
+<p>Skriv gerne med i mailen:</p>
+<ul>
+<li>Telefon eller iPad og iOS-version.</li>
+<li>Version af StyrPro (står under Indstillinger i appen).</li>
+<li>Fabrikat og model på IP-interfacet.</li>
+<li>Hvad du gjorde, og hvad der skete. Et skærmbillede hjælper tit.</li>
+</ul>
+<p>Send ikke ETS-projektfiler eller adgangskoder, medmindre vi beder om det.</p>
+<h2>Ofte stillede spørgsmål</h2>
+<details><summary>Appen kan ikke finde mit IP-interface</summary><p>Tjek at telefonen er på samme netværk som interfacet, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>
+<details><summary>Tunnelen er optaget</summary><p>De fleste interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller vælg en anden tunnel i interfacet.</p></details>
+<details><summary>Importen fejler</summary><p>Kontrollér at filen er en .knxproj eksporteret fra ETS5 eller ETS6, og at adgangskoden er rigtig, hvis projektet er beskyttet. Virker det stadig ikke, så skriv til os.</p></details>
+<details><summary>Understøtter StyrPro KNX Secure</summary><p>Ikke i første version. Det er planlagt til en senere version.</p></details>
+<details><summary>Hvad koster appen</summary><p>Der kommer en gratis udgave med de grundlæggende funktioner og et Pro-abonnement med det hele. Prisen er ikke fastlagt endnu. Under testen er alt gratis.</p></details>
+<h2>Udgiver</h2>
+<p>SmartPro ApS<br>Herfølge<br>CVR 42953466<br><a href="https://smartpro.dk">smartpro.dk</a></p>
+</div></section>
+<footer><div class="wrap">
+<div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
+<a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<button class="prog" id="prog" type="button" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>

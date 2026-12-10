@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyrPro · KNX-styring og idriftsættelse</title>
+<meta name="claude:search" content="Hjemmeside for StyrPro, en kommende iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg. Mørk forside med en lille animeret busmonitor og en lampe man kan tænde, funktionsoversigt, testertilmelding, vejledning, support og privatlivspolitik.">
+<meta name="description" content="StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.">
+<meta name="theme-color" content="#0f1720">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./"><span class="led"></span>StyrPro</a>
+<nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html">Vejledning</a><a href="support.html">Support</a><a href="./#tester">Bliv tester</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<span class="tag">Kommer snart til iPhone og iPad</span>
+<h1>KNX-styring og idriftsættelse i lommen.</h1>
+<p class="lead">StyrPro er lavet til os, der idriftsætter, fejlfinder og afleverer KNX-anlæg. Importér ETS-projektet, test gruppeadresserne på stedet, hold øje med bussen og send kunden en testprotokol som PDF, når du går.</p>
+<a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#funktioner">Se hvad den kan</a>
+</div>
+<div class="monitor" aria-label="Eksempel på busmonitor">
+<div class="bar"><span class="dot"></span>Busmonitor · Demo · 1.1.250<span class="right">Ingen rigtig bus. Bare os.</span></div>
+<div class="rows" id="rows" aria-hidden="true"></div>
+<div class="controls">
+<span>Prøv selv:</span>
+<label><button class="switch" id="sw" type="button" aria-pressed="false" aria-label="Lys til/fra"></button> 1/1/9</label>
+<label>Dæmp <input type="range" id="dim" min="0" max="100" value="70" aria-label="Dæmpning"></label>
+<div class="lamp" id="lamp" aria-hidden="true"></div>
+</div>
+</div>
+</div></section>
+
+<section id="funktioner"><div class="wrap">
+<h2>Det, du har brug for på pladsen</h2>
+<p class="sub">Første version dækker det, vi selv står og mangler, når anlægget skal sættes i drift. Resten kommer, når det første virker ordentligt.</p>
+<div class="grid">
+<div class="card"><span class="ico">.knxproj</span><h3>ETS-import</h3><p>Hent gruppeadresser og funktioner fra dit ETS-projekt, så du arbejder med de rigtige navne og datapunkttyper.</p></div>
+<div class="card"><span class="ico">1/1/1</span><h3>Test af gruppeadresser</h3><p>Læs og skriv over KNX IP. Marker hver adresse som OK eller fejl, mens du går rundt i huset.</p></div>
+<div class="card"><span class="ico">L_Data.ind</span><h3>Busmonitor</h3><p>Se telegrammerne live med navne fra projektet. Filtrér på adresse eller afsender, når der er travlt på bussen.</p></div>
+<div class="card"><span class="ico">PDF</span><h3>Testprotokol</h3><p>Testresultaterne bliver til en protokol som PDF med dato, anlæg og resultat pr. adresse. Klar til aflevering.</p></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<div class="card later"><span class="ico">Senere</span><h3>KNX Secure</h3><p>Understøttelse af Secure-tunneling kommer i en senere version.</p></div>
+<div class="card later"><span class="ico">Senere</span><h3>Slutbrugerdel</h3><p>Integratoren sender en profil til kunden, som så kan betjene rummene fra telefonen.</p></div>
+<div class="card later"><span class="ico">Senere</span><h3>Flere sprog</h3><p>Dansk først. Engelsk derefter, og svensk og norsk når der er brug for det.</p></div>
+</div>
+</div></section>
+
+<section class="dark" id="tester"><div class="wrap two">
+<div>
+<h2>Bliv tester</h2>
+<p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Du får en invitation på mail, når der er en version klar.</p>
+<ol class="steps">
+<li>Udfyld formularen. Det åbner en mail til os med dine oplysninger.</li>
+<li>Vi sender en invitation til TestFlight, når første testversion er klar.</li>
+<li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
+</ol>
+</div>
+<form id="testform" class="card" style="color:var(--text)">
+<p style="margin-top:0"><label>Navn<br><input name="navn" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>Firma<br><input name="firma" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>Enhed<br><select name="enhed" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label></p>
+<p><label>IP-interface eller router (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option></select></label></p>
+<p><label>Andet, vi skal vide<br><textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label></p>
+<button class="btn primary" type="submit">Åbn mail til tilmelding</button>
+<p style="font-size:13px;color:var(--muted);margin-bottom:0">Siden gemmer ikke noget. Formularen åbner bare dit mailprogram. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
+</form>
+</div></section>
+
+<section class="smartpro"><div class="wrap two">
+<div>
+<h2>Bag StyrPro står SmartPro</h2>
+<p>SmartPro er et integratorfirma, der har arbejdet med bygningsautomation på fuld tid siden 2002. Vi programmerer og idriftsætter KNX og DALI i boliger, erhverv, offentlige bygninger og industri, både nybyg og renovering. Vi underviser også i KNX og DALI som certificeret KNX Tutor.</p>
+<p>StyrPro er værktøjet, vi selv har manglet. Når appen er god nok til vores egne opgaver, er den klar til jeres.</p>
+<a class="btn primary" href="https://smartpro.dk">Besøg smartpro.dk</a>
+</div>
+<div>
+<div class="facts">
+<div><b>1996</b>første KNX-anlæg</div>
+<div><b>2002</b>fuld tid med automation</div>
+<div><b>KNX Tutor</b>kurser og certificering</div>
+</div>
+<p style="color:var(--muted)">Har du et projekt, der skal programmeres, idriftsættes eller fejlfindes, så skriv eller ring til SmartPro.</p>
+</div>
+</div></section>
+<footer><div class="wrap">
+<div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
+<a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<button class="prog" id="prog" type="button" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
