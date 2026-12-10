@@ -1,5 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
+V = '3'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -15,7 +16,7 @@ def head(title, desc, cur):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0f1720">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={V}">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -30,12 +31,12 @@ FOOT = '''<footer><div class="wrap">
 </div></footer>
 <button class="prog hint" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pbtn"><span class="pled"></span></span>PROG</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js"></script>
+<script src="script.js?v=__V__"></script>
 </body></html>
 '''
 def write(name, title, desc, cur, body):
     with open(os.path.join(OUT,name),'w',encoding='utf-8') as f:
-        f.write(head(title,desc,cur)+body+FOOT)
+        f.write(head(title,desc,cur)+body+FOOT.replace('__V__',V))
 
 INDEX = '''
 <section class="hero"><div class="wrap">
