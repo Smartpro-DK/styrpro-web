@@ -22,7 +22,7 @@
 <h2>1. Før du starter</h2>
 <ul>
 <li>iPhone eller iPad med en nyere iOS/iPadOS.</li>
-<li>Et KNX IP-interface eller en IP-router på samme netværk som telefonen.</li>
+<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen.</li>
 <li>Eksport af projektet fra ETS6 eller ETS5 som .knxproj.</li>
 <li>Er projektet beskyttet med adgangskode i ETS, skal du bruge den ved import.</li>
 </ul>
@@ -35,9 +35,9 @@
 <p>Projektfilen bliver på telefonen. Den bliver ikke sendt nogen steder hen.</p>
 <h2>3. Forbind til anlægget</h2>
 <ol>
-<li>Gå på det netværk, hvor IP-interfacet sidder.</li>
-<li>StyrPro søger efter interfaces. Vælg det rigtige, eller skriv IP-adressen ind.</li>
-<li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar ja, ellers kan appen ikke finde interfacet.</li>
+<li>Gå på det netværk, hvor IP-routeren sidder.</li>
+<li>StyrPro søger efter IP-routere og IP-interfaces. Vælg den rigtige, eller skriv IP-adressen ind.</li>
+<li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar ja, ellers kan appen ikke finde routeren.</li>
 </ol>
 <h2>4. Test gruppeadresserne</h2>
 <ul>
@@ -52,7 +52,7 @@
 <h2>Kendte begrænsninger i første version</h2>
 <ul>
 <li>KNX Secure er ikke understøttet endnu.</li>
-<li>Appen bruger tunneling. Routing kommer senere.</li>
+<li>Appen forbinder med tunneling, også til en IP-router. Ren routing (multicast) kommer senere.</li>
 </ul>
 </div></section>
 <footer><div class="wrap">

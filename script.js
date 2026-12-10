@@ -70,7 +70,7 @@
   if(form) form.addEventListener('submit',function(e){
     e.preventDefault();
     var d=new FormData(form), body='';
-    [['navn','Navn'],['firma','Firma'],['enhed','Enhed'],['gateway','IP-interface/router'],['ets','ETS-version'],['note','Bemærkning']].forEach(function(p){ body+=p[1]+': '+(d.get(p[0])||'')+'\n'; });
+    [['navn','Navn'],['firma','Firma'],['enhed','Enhed'],['gateway','IP-router/IP-interface'],['ets','ETS-version'],['note','Bemærkning']].forEach(function(p){ body+=p[1]+': '+(d.get(p[0])||'')+'\n'; });
     location.href='mailto:test@styrpro.dk?subject='+encodeURIComponent('Tester til StyrPro')+'&body='+encodeURIComponent(body);
   });
 })();

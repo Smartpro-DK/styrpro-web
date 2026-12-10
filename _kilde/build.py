@@ -87,7 +87,7 @@ INDEX = '''
 <p style="margin-top:0"><label>Navn<br><input name="navn" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Firma<br><input name="firma" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Enhed<br><select name="enhed" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label></p>
-<p><label>IP-interface eller router (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>IP-router eller IP-interface (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option></select></label></p>
 <p><label>Andet, vi skal vide<br><textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label></p>
 <button class="btn primary" type="submit">Åbn mail til tilmelding</button>
@@ -120,7 +120,7 @@ VEJ = '''
 <h2>1. Før du starter</h2>
 <ul>
 <li>iPhone eller iPad med en nyere iOS/iPadOS.</li>
-<li>Et KNX IP-interface eller en IP-router på samme netværk som telefonen.</li>
+<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen.</li>
 <li>Eksport af projektet fra ETS6 eller ETS5 som .knxproj.</li>
 <li>Er projektet beskyttet med adgangskode i ETS, skal du bruge den ved import.</li>
 </ul>
@@ -133,9 +133,9 @@ VEJ = '''
 <p>Projektfilen bliver på telefonen. Den bliver ikke sendt nogen steder hen.</p>
 <h2>3. Forbind til anlægget</h2>
 <ol>
-<li>Gå på det netværk, hvor IP-interfacet sidder.</li>
-<li>StyrPro søger efter interfaces. Vælg det rigtige, eller skriv IP-adressen ind.</li>
-<li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar ja, ellers kan appen ikke finde interfacet.</li>
+<li>Gå på det netværk, hvor IP-routeren sidder.</li>
+<li>StyrPro søger efter IP-routere og IP-interfaces. Vælg den rigtige, eller skriv IP-adressen ind.</li>
+<li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar ja, ellers kan appen ikke finde routeren.</li>
 </ol>
 <h2>4. Test gruppeadresserne</h2>
 <ul>
@@ -150,7 +150,7 @@ VEJ = '''
 <h2>Kendte begrænsninger i første version</h2>
 <ul>
 <li>KNX Secure er ikke understøttet endnu.</li>
-<li>Appen bruger tunneling. Routing kommer senere.</li>
+<li>Appen forbinder med tunneling, også til en IP-router. Ren routing (multicast) kommer senere.</li>
 </ul>
 </div></section>
 '''
@@ -164,13 +164,13 @@ SUP = '''
 <ul>
 <li>Telefon eller iPad og iOS-version.</li>
 <li>Version af StyrPro (står under Indstillinger i appen).</li>
-<li>Fabrikat og model på IP-interfacet.</li>
+<li>Fabrikat og model på IP-routeren eller IP-interfacet.</li>
 <li>Hvad du gjorde, og hvad der skete. Et skærmbillede hjælper tit.</li>
 </ul>
 <p>Send ikke ETS-projektfiler eller adgangskoder, medmindre vi beder om det.</p>
 <h2>Ofte stillede spørgsmål</h2>
-<details><summary>Appen kan ikke finde mit IP-interface</summary><p>Tjek at telefonen er på samme netværk som interfacet, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>
-<details><summary>Tunnelen er optaget</summary><p>De fleste interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller vælg en anden tunnel i interfacet.</p></details>
+<details><summary>Appen kan ikke finde min IP-router</summary><p>Tjek at telefonen er på samme netværk som IP-routeren, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>
+<details><summary>Tunnelen er optaget</summary><p>IP-routere og IP-interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller vælg en anden tunnel i routeren.</p></details>
 <details><summary>Importen fejler</summary><p>Kontrollér at filen er en .knxproj eksporteret fra ETS5 eller ETS6, og at adgangskoden er rigtig, hvis projektet er beskyttet. Virker det stadig ikke, så skriv til os.</p></details>
 <details><summary>Understøtter StyrPro KNX Secure</summary><p>Ikke i første version. Det er planlagt til en senere version.</p></details>
 <details><summary>Hvad koster appen</summary><p>Der kommer en gratis udgave med de grundlæggende funktioner og et Pro-abonnement med det hele. Prisen er ikke fastlagt endnu. Under testen er alt gratis.</p></details>
@@ -195,7 +195,7 @@ PRIV = '''
 <h3>Data på din enhed</h3>
 <p>ETS-projekter, gruppeadresser, testresultater og protokoller gemmes lokalt på din iPhone eller iPad. Har du slået iCloud-backup til, indgår de i din egen backup hos Apple. Vi har ikke adgang til dem.</p>
 <h3>Netværk</h3>
-<p>Appen forbinder til KNX IP-interfaces på dit lokale netværk. Den trafik går direkte mellem din enhed og anlægget og bliver ikke sendt til os.</p>
+<p>Appen forbinder til KNX IP-routere og IP-interfaces på dit lokale netværk. Den trafik går direkte mellem din enhed og anlægget og bliver ikke sendt til os.</p>
 <h3>Protokoller og deling</h3>
 <p>Når du sender en testprotokol fra appen, bruger den iOS' egen deling. Du bestemmer selv, hvem der modtager den.</p>
 <h3>Køb</h3>
