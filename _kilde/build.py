@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '4'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '6'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -20,7 +20,7 @@ def head(title, desc, cur):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="./"><span class="led"></span>StyrPro</a>
+<span class="logo"><button class="led" id="logoled" type="button" title="Prog-LED. Prøv at trykke." aria-label="Prog-LED"></button><a href="./">StyrPro</a></span>
 <nav>{a('./#funktioner','Funktioner','fun','hide-s')}{a('vejledning.html','Vejledning','vej')}{a('support.html','Support','sup')}{a('./#tester','Bliv tester','test')}</nav>
 </div></header>
 '''
@@ -79,20 +79,24 @@ INDEX = '''
 <h2>Bliv tester</h2>
 <p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Du får en invitation på mail, når der er en version klar.</p>
 <ol class="steps">
-<li>Udfyld formularen. Det åbner en mail til os med dine oplysninger.</li>
+<li>Udfyld formularen og tryk Tilmeld. Vi får dine oplysninger på mail.</li>
 <li>Vi sender en invitation til TestFlight, når første testversion er klar.</li>
 <li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
 </ol>
 </div>
-<form id="testform" class="card" style="color:var(--text)">
+<form id="testform" class="card" style="color:var(--text)" method="post" action="https://form.styrpro.dk/tilmeld.php">
+<div id="formstatus" class="note" role="status" hidden></div>
 <p style="margin-top:0"><label>Navn<br><input name="navn" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>Mail<br><input name="mail" type="email" required autocomplete="email" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Firma<br><input name="firma" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Enhed<br><select name="enhed" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label></p>
 <p><label>IP-router eller IP-interface (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option></select></label></p>
 <p><label>Andet, vi skal vide<br><textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label></p>
-<button class="btn primary" type="submit">Åbn mail til tilmelding</button>
-<p style="font-size:13px;color:var(--muted);margin-bottom:0">Siden gemmer ikke noget. Formularen åbner bare dit mailprogram. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
+<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="t" id="tstart">
+<button class="btn primary" type="submit">Tilmeld mig som tester</button>
+<p style="font-size:13px;color:var(--muted);margin-bottom:0">Oplysningerne bliver sendt til os som en mail og bliver ikke gemt på siden. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
 </form>
 </div></section>
 
@@ -205,7 +209,7 @@ PRIV = '''
 <p>Er du tester via TestFlight, deler Apple dit navn, din mail og eventuelle nedbrudsrapporter og feedback med os, som beskrevet i Apples vilkår for TestFlight. Vi bruger det kun til at rette fejl og kontakte dig om testen. Har du slået deling af analysedata til i iOS, kan vi via App Store Connect se anonyme nedbrudsrapporter.</p>
 <h2>Hjemmesiden</h2>
 <p>styrpro.dk er en statisk side, der hostes af GitHub Pages. GitHub registrerer teknisk set besøgendes IP-adresse af hensyn til drift og sikkerhed. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs privatlivserklæring</a>. Siden henter ingen skrifttyper eller scripts fra andre tjenester.</p>
-<p>Formularen til testertilmelding gemmer intet. Den åbner bare dit mailprogram med en udfyldt mail.</p>
+<p>Formularen til testertilmelding sendes til en lille formularside hos vores webhotel Simply.com i Danmark (form.styrpro.dk), som videresender oplysningerne til os som en mail. Formularsiden gemmer ikke oplysningerne og sætter ingen cookies. Simply.com registrerer som andre webhoteller IP-adresser i serverlogs af hensyn til drift og sikkerhed.</p>
 <h2>Når du skriver til os</h2>
 <p>Skriver du til support eller melder dig som tester, gemmer vi mailen og de oplysninger, du selv giver. Grundlaget er vores legitime interesse i at besvare henvendelsen og gennemføre testen (databeskyttelsesforordningen art. 6, stk. 1, litra f). Vi sletter henvendelser, når de ikke længere er relevante, og senest tre år efter sidste kontakt.</p>
 <h2>Dine rettigheder</h2>

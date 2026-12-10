@@ -8,11 +8,11 @@
 <meta name="description" content="StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.">
 <meta name="theme-color" content="#0f1720">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="./"><span class="led"></span>StyrPro</a>
+<span class="logo"><button class="led" id="logoled" type="button" title="Prog-LED. Prøv at trykke." aria-label="Prog-LED"></button><a href="./">StyrPro</a></span>
 <nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html">Vejledning</a><a href="support.html">Support</a><a href="./#tester">Bliv tester</a></nav>
 </div></header>
 
@@ -56,20 +56,24 @@
 <h2>Bliv tester</h2>
 <p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Du får en invitation på mail, når der er en version klar.</p>
 <ol class="steps">
-<li>Udfyld formularen. Det åbner en mail til os med dine oplysninger.</li>
+<li>Udfyld formularen og tryk Tilmeld. Vi får dine oplysninger på mail.</li>
 <li>Vi sender en invitation til TestFlight, når første testversion er klar.</li>
 <li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
 </ol>
 </div>
-<form id="testform" class="card" style="color:var(--text)">
+<form id="testform" class="card" style="color:var(--text)" method="post" action="https://form.styrpro.dk/tilmeld.php">
+<div id="formstatus" class="note" role="status" hidden></div>
 <p style="margin-top:0"><label>Navn<br><input name="navn" required style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
+<p><label>Mail<br><input name="mail" type="email" required autocomplete="email" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Firma<br><input name="firma" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Enhed<br><select name="enhed" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label></p>
 <p><label>IP-router eller IP-interface (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option></select></label></p>
 <p><label>Andet, vi skal vide<br><textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label></p>
-<button class="btn primary" type="submit">Åbn mail til tilmelding</button>
-<p style="font-size:13px;color:var(--muted);margin-bottom:0">Siden gemmer ikke noget. Formularen åbner bare dit mailprogram. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
+<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="t" id="tstart">
+<button class="btn primary" type="submit">Tilmeld mig som tester</button>
+<p style="font-size:13px;color:var(--muted);margin-bottom:0">Oplysningerne bliver sendt til os som en mail og bliver ikke gemt på siden. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
 </form>
 </div></section>
 
@@ -96,5 +100,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body></html>

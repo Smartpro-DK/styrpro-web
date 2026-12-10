@@ -50,27 +50,27 @@
   // Prog-knappen i bunden. Alle der har idriftsat KNX, har trykket på den et par tusinde gange.
   var toast=document.getElementById('toast');
   function say(msg){ if(!toast) return; toast.textContent=msg; toast.classList.add('show'); clearTimeout(say.t); say.t=setTimeout(function(){toast.classList.remove('show')},3800); }
-  var prog=document.getElementById('prog'), n=0;
+  var prog=document.getElementById('prog'), logoled=document.getElementById('logoled'), n=0;
   var lines=[
     'Programmeringstilstand aktiv. Venter på fysisk adresse.',
     'Stadig i programmeringstilstand. Husk at slukke den igen.',
     'Den røde lampe lyser stadig. Det gør den altid, når man er gået hjem.',
     'Okay. Vi slukker den for dig.'
   ];
-  if(prog) prog.addEventListener('click',function(){
-    var on=!prog.classList.contains('on');
+  function toggle(){
+    var on=!(prog||logoled).classList.contains(prog?'on':'prog');
     if(n>=3){ on=false; }
-    prog.classList.toggle('on',on);
+    if(prog) prog.classList.toggle('on',on);
+    if(logoled) logoled.classList.toggle('prog',on);
     say(on ? lines[Math.min(n,2)] : (n>=3?lines[3]:'Programmeringstilstand slået fra. Godt.'));
     if(on) n++; else if(n>=3) n=0;
-  });
+  }
+  if(prog) prog.addEventListener('click',toggle);
+  if(logoled) logoled.addEventListener('click',toggle);
 
-  // Testertilmelding: bygger en mail ud fra formularen. Intet bliver sendt fra siden selv.
-  var form=document.getElementById('testform');
-  if(form) form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var d=new FormData(form), body='';
-    [['navn','Navn'],['firma','Firma'],['enhed','Enhed'],['gateway','IP-router/IP-interface'],['ets','ETS-version'],['note','Bemærkning']].forEach(function(p){ body+=p[1]+': '+(d.get(p[0])||'')+'\n'; });
-    location.href='mailto:test@styrpro.dk?subject='+encodeURIComponent('Tester til StyrPro')+'&body='+encodeURIComponent(body);
-  });
+  // Testertilmelding: sendes til form.styrpro.dk, som sender os en mail.
+  var ts=document.getElementById('tstart'); if(ts) ts.value=Date.now();
+  var st=document.getElementById('formstatus'), q=location.search;
+  if(st && /tilmelding=tak/.test(q)){ st.hidden=false; st.textContent='Tak. Vi har fået din tilmelding og sender en invitation, når første testversion er klar.'; }
+  if(st && /tilmelding=fejl/.test(q)){ st.hidden=false; st.textContent='Tilmeldingen gik ikke igennem. Tjek navn og mail, eller skriv til test@styrpro.dk.'; }
 })();

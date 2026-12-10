@@ -12,7 +12,11 @@ a{color:#0b63c5}
 header.top{background:var(--ink);color:#e8edf2;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.2px;font-size:19px}
-.logo .led{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.logo a{color:#fff;text-decoration:none}
+.logo .led{width:13px;height:13px;padding:0;border:0;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);cursor:pointer;transition:background .15s,box-shadow .15s}
+.logo .led:hover{box-shadow:0 0 0 4px rgba(62,207,142,.18),0 0 10px var(--green)}
+.logo .led.prog{background:var(--red);box-shadow:0 0 10px 2px var(--red)}
+.logo .led.prog:hover{box-shadow:0 0 0 4px rgba(229,72,77,.2),0 0 10px var(--red)}
 nav a{color:#c9d3dd;text-decoration:none;margin-left:20px;font-size:15px}
 nav a:hover,nav a[aria-current]{color:#fff}
 @media(max-width:640px){nav a{margin-left:12px;font-size:14px} nav a.hide-s{display:none}}
