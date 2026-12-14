@@ -71,6 +71,6 @@
   // Testertilmelding: sendes til form.styrpro.dk, som sender os en mail.
   var ts=document.getElementById('tstart'); if(ts) ts.value=Date.now();
   var st=document.getElementById('formstatus'), q=location.search;
-  if(st && /tilmelding=tak/.test(q)){ st.hidden=false; st.textContent='Tak. Vi har fået din tilmelding og sender en invitation, når første testversion er klar.'; }
+  if(st && /tilmelding=tak/.test(q)){ st.hidden=false; st.innerHTML='<b>Tak for tilmeldingen.</b> Sådan kommer du i gang:<ol style="margin:8px 0 6px;padding-left:22px"><li>Hent <a href="https://apps.apple.com/dk/app/testflight/id899247664">TestFlight</a> fra App Store.</li><li>Åbn <a href="https://testflight.apple.com/join/hq24UJw7">testflight.apple.com/join/hq24UJw7</a> på din iPhone eller iPad.</li></ol>Linket er også sendt til dig på mail. Står der, at testen ikke tager imod testere endnu, så venter vi stadig på Apples godkendelse. Prøv igen om et par dage.'; }
   if(st && /tilmelding=fejl/.test(q)){ st.hidden=false; st.textContent='Tilmeldingen gik ikke igennem. Tjek navn og mail, eller skriv til test@styrpro.dk.'; }
 })();

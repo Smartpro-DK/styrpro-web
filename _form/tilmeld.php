@@ -59,4 +59,23 @@ $data = "From: StyrPro <$fra>\r\nTo: <$til>\r\nReply-To: <$mail>\r\nSubject: $em
   . 'Date: ' . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@styrpro.dk>\r\n"
   . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
   . chunk_split(base64_encode($tekst));
-tilbage(smtp_send($login, $fra, $til, $data) ? 'tak' : 'fejl');
+if (!smtp_send($login, $fra, $til, $data)) tilbage('fejl');
+
+// Bekræftelse til testeren med TestFlight-linket. Fejler den, er tilmeldingen stadig modtaget.
+$tf  = 'https://testflight.apple.com/join/hq24UJw7';
+$app = 'https://apps.apple.com/dk/app/testflight/id899247664';
+$svar = "Hej $navn1\n\n"
+  . "Tak for din tilmelding som tester af StyrPro.\n\n"
+  . "Sådan kommer du i gang:\n"
+  . "1. Hent appen TestFlight fra App Store: $app\n"
+  . "2. Åbn dette link på din iPhone eller iPad: $tf\n\n"
+  . "Står der, at testen ikke tager imod testere endnu, venter vi stadig på Apples godkendelse af testversionen. Prøv igen om et par dage.\n\n"
+  . "Fejl og forslag kan du sende direkte fra TestFlight eller skrive til support@styrpro.dk.\n\n"
+  . "Med venlig hilsen\nJan Roed\nSmartPro ApS\nhttps://styrpro.dk\n";
+$emne2 = '=?UTF-8?B?' . base64_encode('Dit link til StyrPro i TestFlight') . '?=';
+$data2 = "From: StyrPro <$fra>\r\nTo: <$mail>\r\nReply-To: <support@styrpro.dk>\r\nSubject: $emne2\r\n"
+  . 'Date: ' . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@styrpro.dk>\r\nAuto-Submitted: auto-replied\r\n"
+  . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+  . chunk_split(base64_encode($svar));
+smtp_send($login, $fra, $mail, $data2);
+tilbage('tak');

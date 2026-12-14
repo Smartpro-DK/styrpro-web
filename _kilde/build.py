@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '6'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '7'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -79,8 +79,8 @@ INDEX = '''
 <h2>Bliv tester</h2>
 <p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Du får en invitation på mail, når der er en version klar.</p>
 <ol class="steps">
-<li>Udfyld formularen og tryk Tilmeld. Vi får dine oplysninger på mail.</li>
-<li>Vi sender en invitation til TestFlight, når første testversion er klar.</li>
+<li>Udfyld formularen og tryk Tilmeld. Du får linket til testversionen med det samme, både på siden og på mail.</li>
+<li>Hent Apples app TestFlight fra App Store, og åbn linket på din iPhone eller iPad.</li>
 <li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
 </ol>
 </div>
@@ -209,7 +209,7 @@ PRIV = '''
 <p>Er du tester via TestFlight, deler Apple dit navn, din mail og eventuelle nedbrudsrapporter og feedback med os, som beskrevet i Apples vilkår for TestFlight. Vi bruger det kun til at rette fejl og kontakte dig om testen. Har du slået deling af analysedata til i iOS, kan vi via App Store Connect se anonyme nedbrudsrapporter.</p>
 <h2>Hjemmesiden</h2>
 <p>styrpro.dk er en statisk side, der hostes af GitHub Pages. GitHub registrerer teknisk set besøgendes IP-adresse af hensyn til drift og sikkerhed. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs privatlivserklæring</a>. Siden henter ingen skrifttyper eller scripts fra andre tjenester.</p>
-<p>Formularen til testertilmelding sendes til en lille formularside hos vores webhotel Simply.com i Danmark (form.styrpro.dk), som videresender oplysningerne til os som en mail. Formularsiden gemmer ikke oplysningerne og sætter ingen cookies. Simply.com registrerer som andre webhoteller IP-adresser i serverlogs af hensyn til drift og sikkerhed.</p>
+<p>Formularen til testertilmelding sendes til en lille formularside hos vores webhotel Simply.com i Danmark (form.styrpro.dk), som videresender oplysningerne til os som en mail og sender dig en bekræftelse med linket til testversionen. Formularsiden gemmer ikke oplysningerne og sætter ingen cookies. Simply.com registrerer som andre webhoteller IP-adresser i serverlogs af hensyn til drift og sikkerhed.</p>
 <h2>Når du skriver til os</h2>
 <p>Skriver du til support eller melder dig som tester, gemmer vi mailen og de oplysninger, du selv giver. Grundlaget er vores legitime interesse i at besvare henvendelsen og gennemføre testen (databeskyttelsesforordningen art. 6, stk. 1, litra f). Vi sletter henvendelser, når de ikke længere er relevante, og senest tre år efter sidste kontakt.</p>
 <h2>Dine rettigheder</h2>
