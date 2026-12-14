@@ -2,34 +2,44 @@
 (function(){
   var rows = document.getElementById('rows');
   if(rows){
+    // [afsender, mål, navn, værdi, hex, tjeneste]. Tom værdi = styretelegram (lilla som i appen).
     var fake = [
-      ['1.1.12','1/1/1','Køkken loft','Til'],
-      ['1.1.40','3/2/7','Stue rumtemp.','21,4 °C'],
-      ['1.1.12','1/1/1','Køkken loft','Fra'],
-      ['1.2.3','2/1/4','Kontor gardin','Ned'],
-      ['1.1.40','3/2/7','Stue rumtemp.','21,5 °C'],
-      ['1.2.8','1/3/2','Gang PIR','Bevægelse'],
-      ['1.1.21','1/2/5','Bad dæmp','35 %'],
-      ['1.3.1','4/0/1','Elmåler effekt','2,31 kW'],
-      ['1.1.40','3/1/2','Stue setpunkt','22,0 °C'],
-      ['1.2.8','1/3/2','Gang PIR','Ingen'],
-      ['1.1.30','0/0/1','Kaffemaskine','Tom (igen)'],
-      ['1.3.9','5/0/1','Vind','4,8 m/s'],
-      ['1.2.3','2/1/4','Kontor gardin','Stop'],
-      ['1.1.21','1/2/5','Bad dæmp','0 %'],
-      ['1.0.1','0/7/1','Dato/tid','Synkroniseret']
+      ['1.1.12','1/1/1','Køkken loft','Til','01'],
+      ['1.1.40','3/2/7','Stue rumtemp.','21,4 °C','0C 2E'],
+      ['1.1.12','1/1/1','Køkken loft','Fra','00'],
+      ['1.2.3','2/1/4','Kontor gardin','Ned','01'],
+      ['1.1.40','3/2/7','Stue rumtemp.','21,5 °C','0C 33'],
+      ['1.2.8','1/3/2','Gang PIR','Bevægelse','01'],
+      ['1.1.21','1/2/5','Bad dæmp','35 %','59'],
+      ['1.3.1','4/0/1','Elmåler effekt','2,31 kW','00 E7'],
+      ['1.1.159','1.1.8','','','','DeviceDescriptor_Read [0]'],
+      ['1.1.40','3/1/2','Stue setpunkt','22,0 °C','0C 4C'],
+      ['1.2.8','1/3/2','Gang PIR','Ingen','00'],
+      ['1.1.30','0/0/1','Kaffemaskine','Tom (igen)','00'],
+      ['1.3.9','5/0/1','Vind','4,8 m/s','01 E0'],
+      ['1.1.159','1.1.8','','','','T_Disconnect'],
+      ['1.2.3','2/1/4','Kontor gardin','Stop','00'],
+      ['1.1.21','1/2/5','Bad dæmp','0 %','00']
     ];
-    var i = 0, start = Date.now();
-    function t(){ var s=(Date.now()-start)/1000+8*3600+17*60; var h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,ss=Math.floor(s)%60; return [h,m,ss].map(function(n){return String(n).padStart(2,'0')}).join(':'); }
-    window.addRow = function(src,ga,name,val,mine){
-      var r=document.createElement('div'); r.className='row'+(mine?' mine':'');
-      r.innerHTML='<span>'+t()+'</span><span class="ga">'+ga+'</span><span class="name">'+name+'</span><span class="val">'+val+'</span>';
+    var i = 0, start = Date.now(), count = 0, stamps = [];
+    var cEl=document.getElementById('bmcount'), rEl=document.getElementById('bmrate');
+    function pad(n,l){ return String(n).padStart(l||2,'0'); }
+    function t(){ var ms=Date.now()-start+(16*3600+9*60+27)*1000; var s=Math.floor(ms/1000); return pad(Math.floor(s/3600)%24)+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)+'.'+pad(ms%1000,3); }
+    function esc(x){ return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}); }
+    window.addRow = function(src,ga,name,val,hex,mine,svc){
+      var r=document.createElement('div'); var ctl=!!svc;
+      r.className='bm-row'+(mine?' mine':'')+(ctl?' ctl':'');
+      r.innerHTML='<div class="l1"><span class="ar">'+(mine||ctl?'↗':'↙')+'</span><span class="tm">'+t()+'</span><b class="sv">'+esc(svc||'GroupValueWrite')+'</b>'+(ctl?'':'<b class="vl">'+esc(val)+'</b>')+'</div>'+
+        '<div class="l2"><span>'+src+' → <b>'+ga+'</b> <em>'+esc(name)+'</em></span>'+(ctl?'':'<small>'+hex+'</small>')+'</div>';
       rows.insertBefore(r, rows.firstChild);
-      while(rows.children.length>14) rows.removeChild(rows.lastChild);
+      while(rows.children.length>9) rows.removeChild(rows.lastChild);
+      count++; var now=Date.now(); stamps.push(now); stamps=stamps.filter(function(x){return now-x<10000});
+      if(cEl) cEl.textContent=count; if(rEl) rEl.textContent=(stamps.length/10).toFixed(1).replace('.',',');
     };
-    for(var k=0;k<6;k++){ var f=fake[i++%fake.length]; addRow(f[0],f[1],f[2],f[3]); }
+    function next(){ var f=fake[i++%fake.length]; addRow(f[0],f[1],f[2],f[3],f[4],false,f[5]); }
+    for(var k=0;k<6;k++) next();
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reduce) setInterval(function(){ var f=fake[i++%fake.length]; addRow(f[0],f[1],f[2],f[3]); }, 1700);
+    if(!reduce) setInterval(next, 1700);
 
     var sw=document.getElementById('sw'), lamp=document.getElementById('lamp'), dim=document.getElementById('dim');
     sw.addEventListener('click',function(){
@@ -37,13 +47,13 @@
       sw.setAttribute('aria-pressed', on);
       lamp.classList.toggle('on', on);
       lamp.style.opacity = on ? Math.max(.25, dim.value/100) : 1;
-      addRow('1.1.250','1/1/9','Din test: Lys','Skriv '+(on?'1 (Til)':'0 (Fra)'),true);
+      addRow('1.1.250','1/1/9','Din test: Lys',on?'Til':'Fra',on?'01':'00',true);
     });
     dim.addEventListener('change',function(){
       var on = dim.value>0;
       sw.setAttribute('aria-pressed', on); lamp.classList.toggle('on', on);
       lamp.style.opacity = on ? Math.max(.25, dim.value/100) : 1;
-      addRow('1.1.250','1/2/9','Din test: Dæmp','Skriv '+dim.value+' %',true);
+      addRow('1.1.250','1/2/9','Din test: Dæmp',dim.value+' %',('0'+Math.round(dim.value*2.55).toString(16).toUpperCase()).slice(-2),true);
     });
   }
 

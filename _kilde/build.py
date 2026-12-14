@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '8'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '9'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -43,18 +43,26 @@ INDEX = '''
 <div>
 <span class="tag">Kommer snart til iPhone og iPad</span>
 <h1>KNX-styring og idriftsættelse i lommen.</h1>
-<p class="lead">StyrPro er lavet til os, der idriftsætter, fejlfinder og afleverer KNX-anlæg. Importér ETS-projektet, test gruppeadresserne på stedet, hold øje med bussen og send kunden en testprotokol som PDF, når du går.</p>
+<p class="lead">StyrPro er lavet til os, der idriftsætter, fejlfinder og afleverer KNX-anlæg. StyrPro finder selv IP-routeren, henter dit ETS-projekt og lader dig teste gruppeadresserne rum for rum. Du holder øje med bussen undervejs, og når du går, får kunden en testprotokol som PDF.</p>
 <a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#funktioner">Se hvad den kan</a>
 </div>
-<div class="monitor" aria-label="Eksempel på busmonitor">
-<div class="bar"><span class="dot"></span>Busmonitor · Demo · 1.1.250<span class="right">Ingen rigtig bus. Bare os.</span></div>
-<div class="rows" id="rows" aria-hidden="true"></div>
+<div class="hero-demo">
+<div class="iphone" aria-label="Busmonitor i StyrPro, demo">
+<div class="ip-scr white">
+<div class="ip-sb"><b>08.17</b><i></i></div>
+<div class="ip-tools"><span class="pause">❚❚</span><span>···</span></div>
+<div class="ip-big">Busmonitor</div>
+<div class="bm" id="rows" aria-hidden="true"></div>
+<div class="bm-foot"><i></i><span id="bmcount">0</span> telegrammer · <span id="bmrate">0,0</span> tlg/s</div>
+<div class="ip-tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Oversigt</span><span class=""><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="17" r="2"/><path d="M10 6h11M10 17h11"/></svg>GA-test</span><span class="on"><svg viewBox="0 0 24 24"><path d="M2 13h4l3-8 4 15 3-9 2 2h4"/></svg>Busmonitor</span><span class=""><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Enheder</span><span class=""><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M9 13h7M9 17h7"/></svg>Protokol</span></div>
+</div></div>
 <div class="controls">
 <span>Prøv selv:</span>
 <label><button class="switch" id="sw" type="button" aria-pressed="false" aria-label="Lys til/fra"></button> 1/1/9</label>
 <label>Dæmp <input type="range" id="dim" min="0" max="100" value="70" aria-label="Dæmpning"></label>
 <div class="lamp" id="lamp" aria-hidden="true"></div>
 </div>
+<p class="demo-note">Demo. Ingen rigtig bus, bare os.</p>
 </div>
 </div></section>
 
@@ -62,15 +70,81 @@ INDEX = '''
 <h2>Det, du har brug for på pladsen</h2>
 <p class="sub">Første version dækker det, vi selv står og mangler, når anlægget skal sættes i drift. Resten kommer, når det første virker ordentligt.</p>
 <div class="grid">
-<div class="card"><span class="ico">.knxproj</span><h3>ETS-import</h3><p>Hent gruppeadresser og funktioner fra dit ETS-projekt, så du arbejder med de rigtige navne og datapunkttyper.</p></div>
-<div class="card"><span class="ico">1/1/1</span><h3>Test af gruppeadresser</h3><p>Læs og skriv over KNX IP. Marker hver adresse som godkendt, virker ikke eller til opfølgning, mens du går rundt i huset.</p></div>
-<div class="card"><span class="ico">L_Data.ind</span><h3>Busmonitor</h3><p>Se telegrammerne live med navne fra projektet. Filtrér på adresse eller afsender, når der er travlt på bussen.</p></div>
-<div class="card"><span class="ico">PDF</span><h3>Testprotokol</h3><p>Testresultaterne bliver til en protokol som PDF med dato, anlæg og resultat pr. adresse. Klar til aflevering.</p></div>
+<div class="card"><span class="ico">.knxproj</span><h3>ETS-import</h3><p>Gruppeadresser, rum, enheder og datapunkttyper fra ETS6 og ETS5, også projekter med adgangskode. Det sidste projekt åbner af sig selv næste gang.</p></div>
+<div class="card"><span class="ico">3671</span><h3>Finder IP-routeren selv</h3><p>Søger på nettet ligesom Busforbindelser i ETS, også efter Gira X1 og S1. Hvert projekt husker sin IP-router, og appen forbinder selv, når den er inden for rækkevidde.</p></div>
+<div class="card"><span class="ico">1/1/1</span><h3>Test af gruppeadresser</h3><p>Send og læs og tjek statusadressen bagefter. Marker hver adresse som godkendt, virker ikke eller opfølgning, skriv en note, og filtrér på det, du mangler.</p></div>
+<div class="card"><span class="ico">L_Data.ind</span><h3>Busmonitor</h3><p>Telegrammerne live med navne fra projektet og værdien afkodet med enhed, fx 21,5 °C i stedet for 0C 33. Eksport som CSV eller ETS-XML.</p></div>
+<div class="card"><span class="ico">PROG</span><h3>Enheder og linjescan</h3><p>Find enheder i programmeringstilstand, slå den fra og se, om den faktisk gik ud. Genstart, master reset og linjescan, der ved, at sovende RF-enheder ikke svarer.</p></div>
+<div class="card"><span class="ico">PDF</span><h3>Testprotokol</h3><p>Protokol som PDF med jeres logo, anlæg, sagsnummer og resultat pr. adresse med noter. Plads til underskrift fra integrator og kunde.</p></div>
+<div class="card"><span class="ico">iPad</span><h3>iPhone og iPad</h3><p>På iPad står forbindelse og projekt side om side. På telefonen kan det hele klares med én hånd, så den anden er fri til skruetrækkeren.</p></div>
+<div class="card"><span class="ico">Demo</span><h3>Demohus</h3><p>En simuleret IP-router med enheder, så du kan prøve det hele i sofaen uden at forstyrre nogen kunder.</p></div>
+<div class="card"><span class="ico">Fejl</span><h3>Rapportér fejl</h3><p>Send en fejlrapport direkte fra appen. Version, forbindelse og de sidste 200 telegrammer kommer med, så vi kan se, hvad der skete.</p></div>
 </div>
 <div class="grid" style="margin-top:18px">
 <div class="card later"><span class="ico">Senere</span><h3>KNX Secure</h3><p>Understøttelse af Secure-tunneling kommer i en senere version.</p></div>
 <div class="card later"><span class="ico">Senere</span><h3>Slutbrugerdel</h3><p>Integratoren sender en profil til kunden, som så kan betjene rummene fra telefonen.</p></div>
 <div class="card later"><span class="ico">Senere</span><h3>Flere sprog</h3><p>Dansk først. Engelsk derefter, og svensk og norsk når der er brug for det.</p></div>
+</div>
+</div></section>
+
+<section class="shots" id="skaermbilleder"><div class="wrap">
+<h2>Sådan ser den ud</h2>
+<p class="sub">Tegnet efter appen, som den ser ud i testversionen lige nu. Rigtige skærmbilleder kommer, når designet har sat sig. Appen er stadig lidt i programmeringstilstand.</p>
+<div class="phones">
+
+<figure><div class="iphone"><div class="ip-scr">
+<div class="ip-sb"><b>16.10</b><i></i></div>
+<div class="ip-head"><div class="ip-logo"><i></i></div><div><b>StyrPro</b><small>KNX-styring og idriftsættelse</small></div></div>
+<div class="ip-card">
+<div class="ip-ct"><span class="ic">◎</span>Forbindelse<span class="pill">Offline</span></div>
+<div class="ip-h">Klar til at forbinde</div>
+<p class="ip-p">Tryk for at forbinde til den IP-router, du brugte sidst, eller søg efter en anden.</p>
+<div class="ip-btn">⌁ Forbind til 192.168.0.14</div>
+<div class="ip-btn soft">((·)) Søg efter IP-routere</div>
+<div class="ip-found"><small>Fundet på netværket</small>
+<div><i></i><span><b>IP-router Tavle 1</b><em>I projektet</em><code>192.168.0.14 · 1.1.0</code><u>tunneling · routing</u></span><s>✓</s></div>
+<div><i></i><span><b>Gira X1</b><code>192.168.0.136 · 1.1.250</code><u>tunneling</u></span></div>
+<div><i></i><span><b>Gira S1</b><code>192.168.0.138 · 1.1.11</code><u>tunneling</u></span></div>
+</div>
+</div>
+<div class="ip-tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Oversigt</span><span class=""><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="17" r="2"/><path d="M10 6h11M10 17h11"/></svg>GA-test</span><span class=""><svg viewBox="0 0 24 24"><path d="M2 13h4l3-8 4 15 3-9 2 2h4"/></svg>Busmonitor</span><span class=""><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Enheder</span><span class=""><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M9 13h7M9 17h7"/></svg>Protokol</span></div>
+</div></div><figcaption>Forsiden finder IP-routeren og husker den til næste gang</figcaption></figure>
+
+<figure><div class="iphone"><div class="ip-scr">
+<div class="ip-sb"><b>16.13</b><i></i></div>
+<div class="ip-nav"><span class="back">‹</span><div><b>1/1/1</b><small>12 af 408</small></div></div>
+<div class="ip-card">
+<div class="ip-ga">1/1/1</div>
+<div class="ip-name">Køkken loft</div>
+<small class="ip-path">Lys › Stueetage</small>
+<div class="ip-kv"><span>Datapunkttype</span><span>1.001</span></div>
+</div>
+<div class="ip-lbl">Læs</div>
+<div class="ip-card"><div class="ip-link">⊙ Send læseanmodning</div></div>
+<div class="ip-lbl">Skriv</div>
+<div class="ip-card"><div class="ip-chips"><span>Til</span><span>Fra</span></div><div class="ip-kv"><span>Status 1/4/1</span><span>Til</span></div></div>
+<div class="ip-card"><div class="ip-tog"><span class="ic">✪</span>Funktion kontrolleret og godkendt<i class="on"></i></div></div>
+<div class="ip-bottom"><span class="nav">‹</span><span class="go">✓ Godkend og næste</span><span class="nav a">›</span></div>
+<div class="ip-tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Oversigt</span><span class="on"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="17" r="2"/><path d="M10 6h11M10 17h11"/></svg>GA-test</span><span class=""><svg viewBox="0 0 24 24"><path d="M2 13h4l3-8 4 15 3-9 2 2h4"/></svg>Busmonitor</span><span class=""><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Enheder</span><span class=""><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M9 13h7M9 17h7"/></svg>Protokol</span></div>
+</div></div><figcaption>Én adresse ad gangen, og videre til den næste</figcaption></figure>
+
+<figure><div class="iphone"><div class="ip-scr">
+<div class="ip-sb"><b>16.47</b><i></i></div>
+<div class="ip-nav"><span class="back">‹</span><div><b>Rapportér fejl</b></div></div>
+<div class="ip-lbl">Beskrivelse</div>
+<div class="ip-card"><p class="ip-txt">Kaffemaskinen på 0/0/1 melder tom igen. Kan StyrPro ikke også fylde den op?</p></div>
+<div class="ip-lbl">Sendes med</div>
+<div class="ip-card"><div class="ip-tog">Vedhæft de sidste 200 telegrammer<i class="on"></i></div>
+<pre class="ip-pre">StyrPro 0.1.0 (17.1)
+iPhone, iOS 26
+Projekt: Demohus (16 GA, 5 enheder)
+Forbindelse: Tunnel (UDP) til
+192.168.0.14:3671 som 1.1.159</pre></div>
+<p class="ip-fine">ETS-projektet og adgangskoder sendes ikke med.</p>
+<div class="ip-btn">Send rapport</div>
+<div class="ip-tabs"><span class=""><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Oversigt</span><span class=""><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="17" r="2"/><path d="M10 6h11M10 17h11"/></svg>GA-test</span><span class=""><svg viewBox="0 0 24 24"><path d="M2 13h4l3-8 4 15 3-9 2 2h4"/></svg>Busmonitor</span><span class=""><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Enheder</span><span class=""><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M9 13h7M9 17h7"/></svg>Protokol</span></div>
+</div></div><figcaption>Fejl og forslag direkte fra appen</figcaption></figure>
+
 </div>
 </div></section>
 
@@ -144,6 +218,7 @@ VEJ = '''
 <li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar Tillad, ellers kan appen ikke finde routeren.</li>
 </ol>
 <p>Under forbindelsen kan du vælge TCP i stedet for UDP, hvis IP-routeren kan KNXnet/IP v2. TCP er mere stabilt gennem VPN. Du kan også bede om en bestemt tunneladresse, fx 1.1.252. Lader du feltet stå tomt, vælger routeren.</p>
+<p>Hvert ETS-projekt husker sin egen IP-router. Når du åbner StyrPro, og den IP-router, du brugte sidst, svarer på nettet, forbinder appen selv. Ellers står der Klar til at forbinde og routerens adresse på den store knap. På iPad står forbindelsen til venstre og projektet til højre.</p>
 <p>Ryger forbindelsen, fx når telefonen har været låst, forbinder StyrPro selv igen. Skærmen kan holdes tændt, mens du er forbundet. Begge dele kan slås fra under Indstillinger (tandhjulet på Oversigt).</p>
 <h2>4. Test gruppeadresserne</h2>
 <ul>
@@ -162,8 +237,9 @@ VEJ = '''
 <h2>6. Enheder</h2>
 <ul>
 <li>Se enhederne fra projektet med downloadstatus fra ETS, og læs serienummer og firmware fra enheden.</li>
-<li>Find enheder i programmeringstilstand, slå programmeringstilstand til og fra, genstart eller master reset.</li>
-<li>Linjescan viser, hvilke enheder der svarer, hvilke der er i projektet men ikke svarer, og hvilke der svarer uden at være i projektet.</li>
+<li>Find enheder i programmeringstilstand, slå programmeringstilstand til og fra, genstart eller master reset. Når du slår programmeringstilstand fra, spørger StyrPro bussen bagefter, ligesom ETS gør, så du kan se, om den faktisk gik ud.</li>
+<li>Linjescan viser, hvilke enheder der svarer, hvilke der er i projektet men ikke svarer, og hvilke der svarer uden at være i projektet. Linjescan starter på den linje, du er forbundet til.</li>
+<li>RF-linjer genkendes fra ETS. Batteridrevne RF-enheder sover det meste af tiden og svarer normalt ikke på linjescan, og det får du besked om.</li>
 <li>Programmér fysisk adresse på en enhed i programmeringstilstand.</li>
 </ul>
 <h2>7. Testprotokol</h2>
@@ -193,6 +269,8 @@ VEJ = '''
 <li>Husk at afbryde i StyrPro og slå VPN fra igen, når du er færdig. Ellers holder du en af IP-routerens tunneler optaget.</li>
 <li>Vi arbejder på at bygge VPN-forbindelsen ind i StyrPro, så du kun skal vælge S1-profilen i appen.</li>
 </ul>
+<h2>Demohus</h2>
+<p>Vil du prøve appen uden anlæg, så tryk Demo på forsiden. StyrPro starter en simuleret IP-router med enheder og et lille projekt, så alle funktioner kan prøves. Demohuset har også en kaffemaskine på bussen. Den er tom.</p>
 <h2>Kendte begrænsninger i testversionen</h2>
 <ul>
 <li>KNX Secure (IP Secure og Data Secure) er ikke understøttet endnu.</li>
@@ -214,7 +292,7 @@ SUP = '''
 <li>Fabrikat og model på IP-routeren eller IP-interfacet.</li>
 <li>Hvad du gjorde, og hvad der skete. Et skærmbillede hjælper tit.</li>
 </ul>
-<p>Det letteste er at bruge <strong>Rapportér fejl</strong> under Indstillinger i appen. Så kommer version, enhed og de seneste telegrammer automatisk med.</p>
+<p>Det letteste er at bruge <strong>Rapportér fejl</strong> under Indstillinger i appen. Så kommer version, enhed, forbindelse og de sidste 200 telegrammer automatisk med. Er der ingen mailkonto i Apples Mail, åbner appen delearket i stedet, så du kan sende med fx Outlook eller Gmail. Du kan også kopiere rapporten og sætte den ind i en mail selv.</p>
 <p>Send ikke ETS-projektfiler eller adgangskoder, medmindre vi beder om det.</p>
 <h2>Ofte stillede spørgsmål</h2>
 <details><summary>Appen kan ikke finde min IP-router</summary><p>Tjek at telefonen er på samme netværk som IP-routeren, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>

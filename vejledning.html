@@ -8,7 +8,7 @@
 <meta name="description" content="Sådan kommer du i gang med StyrPro.">
 <meta name="theme-color" content="#0f1720">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -41,6 +41,7 @@
 <li>Første gang spørger iOS, om StyrPro må bruge det lokale netværk. Svar Tillad, ellers kan appen ikke finde routeren.</li>
 </ol>
 <p>Under forbindelsen kan du vælge TCP i stedet for UDP, hvis IP-routeren kan KNXnet/IP v2. TCP er mere stabilt gennem VPN. Du kan også bede om en bestemt tunneladresse, fx 1.1.252. Lader du feltet stå tomt, vælger routeren.</p>
+<p>Hvert ETS-projekt husker sin egen IP-router. Når du åbner StyrPro, og den IP-router, du brugte sidst, svarer på nettet, forbinder appen selv. Ellers står der Klar til at forbinde og routerens adresse på den store knap. På iPad står forbindelsen til venstre og projektet til højre.</p>
 <p>Ryger forbindelsen, fx når telefonen har været låst, forbinder StyrPro selv igen. Skærmen kan holdes tændt, mens du er forbundet. Begge dele kan slås fra under Indstillinger (tandhjulet på Oversigt).</p>
 <h2>4. Test gruppeadresserne</h2>
 <ul>
@@ -59,8 +60,9 @@
 <h2>6. Enheder</h2>
 <ul>
 <li>Se enhederne fra projektet med downloadstatus fra ETS, og læs serienummer og firmware fra enheden.</li>
-<li>Find enheder i programmeringstilstand, slå programmeringstilstand til og fra, genstart eller master reset.</li>
-<li>Linjescan viser, hvilke enheder der svarer, hvilke der er i projektet men ikke svarer, og hvilke der svarer uden at være i projektet.</li>
+<li>Find enheder i programmeringstilstand, slå programmeringstilstand til og fra, genstart eller master reset. Når du slår programmeringstilstand fra, spørger StyrPro bussen bagefter, ligesom ETS gør, så du kan se, om den faktisk gik ud.</li>
+<li>Linjescan viser, hvilke enheder der svarer, hvilke der er i projektet men ikke svarer, og hvilke der svarer uden at være i projektet. Linjescan starter på den linje, du er forbundet til.</li>
+<li>RF-linjer genkendes fra ETS. Batteridrevne RF-enheder sover det meste af tiden og svarer normalt ikke på linjescan, og det får du besked om.</li>
 <li>Programmér fysisk adresse på en enhed i programmeringstilstand.</li>
 </ul>
 <h2>7. Testprotokol</h2>
@@ -90,6 +92,8 @@
 <li>Husk at afbryde i StyrPro og slå VPN fra igen, når du er færdig. Ellers holder du en af IP-routerens tunneler optaget.</li>
 <li>Vi arbejder på at bygge VPN-forbindelsen ind i StyrPro, så du kun skal vælge S1-profilen i appen.</li>
 </ul>
+<h2>Demohus</h2>
+<p>Vil du prøve appen uden anlæg, så tryk Demo på forsiden. StyrPro starter en simuleret IP-router med enheder og et lille projekt, så alle funktioner kan prøves. Demohuset har også en kaffemaskine på bussen. Den er tom.</p>
 <h2>Kendte begrænsninger i testversionen</h2>
 <ul>
 <li>KNX Secure (IP Secure og Data Secure) er ikke understøttet endnu.</li>
@@ -104,5 +108,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body></html>
