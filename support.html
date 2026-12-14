@@ -8,7 +8,7 @@
 <meta name="description" content="Support til StyrPro.">
 <meta name="theme-color" content="#0f1720">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -23,17 +23,18 @@
 <p>Skriv gerne med i mailen:</p>
 <ul>
 <li>Telefon eller iPad og iOS-version.</li>
-<li>Version af StyrPro (står under Indstillinger i appen).</li>
+<li>Version af StyrPro (står under Indstillinger, tandhjulet på Oversigt).</li>
 <li>Fabrikat og model på IP-routeren eller IP-interfacet.</li>
 <li>Hvad du gjorde, og hvad der skete. Et skærmbillede hjælper tit.</li>
 </ul>
+<p>Det letteste er at bruge <strong>Rapportér fejl</strong> under Indstillinger i appen. Så kommer version, enhed og de seneste telegrammer automatisk med.</p>
 <p>Send ikke ETS-projektfiler eller adgangskoder, medmindre vi beder om det.</p>
 <h2>Ofte stillede spørgsmål</h2>
 <details><summary>Appen kan ikke finde min IP-router</summary><p>Tjek at telefonen er på samme netværk som IP-routeren, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>
-<details><summary>Tunnelen er optaget</summary><p>IP-routere og IP-interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller vælg en anden tunnel i routeren.</p></details>
-<details><summary>Importen fejler</summary><p>Kontrollér at filen er en .knxproj eksporteret fra ETS5 eller ETS6, og at adgangskoden er rigtig, hvis projektet er beskyttet. Virker det stadig ikke, så skriv til os.</p></details>
+<details><summary>Tunnelen er optaget</summary><p>IP-routere og IP-interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller skriv en ledig tunneladresse i forbindelsesindstillingerne. Søgningen viser, hvor mange tunneler der er ledige, hvis routeren oplyser det.</p></details>
+<details><summary>Importen fejler</summary><p>Kontrollér at filen er en .knxproj eksporteret fra ETS5 eller ETS6, og at adgangskoden er den, projektet er beskyttet med i ETS. Både ETS6- og ETS5-beskyttelse virker. Virker det stadig ikke, så brug Rapportér fejl i appen eller skriv til os.</p></details>
 <details><summary>Kan jeg bruge StyrPro via Gira S1</summary><p>Ja, via S1's VPN og appen OpenVPN Connect. Vælg VPN-typen Eget netværk i Gira Geräteportal. Se <a href="vejledning.html#fjernadgang">Fjernadgang via Gira S1</a> i vejledningen.</p></details>
-<details><summary>Understøtter StyrPro KNX Secure</summary><p>Ikke i første version. Det er planlagt til en senere version.</p></details>
+<details><summary>Understøtter StyrPro KNX Secure</summary><p>Ikke endnu. IP Secure og Data Secure er det næste, vi arbejder på.</p></details>
 <details><summary>Hvad koster appen</summary><p>Der kommer en gratis udgave med de grundlæggende funktioner og et Pro-abonnement med det hele. Prisen er ikke fastlagt endnu. Under testen er alt gratis.</p></details>
 <h2>Udgiver</h2>
 <p>SmartPro ApS<br>Herfølge<br>CVR 42953466<br><a href="https://smartpro.dk">smartpro.dk</a></p>
@@ -45,5 +46,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body></html>
