@@ -8,7 +8,7 @@
 <meta name="description" content="StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.">
 <meta name="theme-color" content="#0f1720">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -40,7 +40,7 @@
 <p class="sub">Første version dækker det, vi selv står og mangler, når anlægget skal sættes i drift. Resten kommer, når det første virker ordentligt.</p>
 <div class="grid">
 <div class="card"><span class="ico">.knxproj</span><h3>ETS-import</h3><p>Hent gruppeadresser og funktioner fra dit ETS-projekt, så du arbejder med de rigtige navne og datapunkttyper.</p></div>
-<div class="card"><span class="ico">1/1/1</span><h3>Test af gruppeadresser</h3><p>Læs og skriv over KNX IP. Marker hver adresse som OK eller fejl, mens du går rundt i huset.</p></div>
+<div class="card"><span class="ico">1/1/1</span><h3>Test af gruppeadresser</h3><p>Læs og skriv over KNX IP. Marker hver adresse som godkendt, virker ikke eller til opfølgning, mens du går rundt i huset.</p></div>
 <div class="card"><span class="ico">L_Data.ind</span><h3>Busmonitor</h3><p>Se telegrammerne live med navne fra projektet. Filtrér på adresse eller afsender, når der er travlt på bussen.</p></div>
 <div class="card"><span class="ico">PDF</span><h3>Testprotokol</h3><p>Testresultaterne bliver til en protokol som PDF med dato, anlæg og resultat pr. adresse. Klar til aflevering.</p></div>
 </div>
@@ -68,7 +68,7 @@
 <p><label>Firma<br><input name="firma" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
 <p><label>Enhed<br><select name="enhed" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label></p>
 <p><label>IP-router eller IP-interface (fabrikat og model)<br><input name="gateway" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></label></p>
-<p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option></select></label></p>
+<p><label>ETS-version<br><select name="ets" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"><option>ETS6</option><option>ETS5</option><option>Begge</option><option>Andet / ingen</option></select></label></p>
 <p><label>Andet, vi skal vide<br><textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit"></textarea></label></p>
 <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
 <input type="hidden" name="t" id="tstart">
@@ -100,5 +100,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body></html>
