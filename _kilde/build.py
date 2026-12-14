@@ -27,7 +27,7 @@ def head(title, desc, cur):
 FOOT = '''<footer><div class="wrap">
 <div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
 <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
-<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -152,6 +152,30 @@ VEJ = '''
 <p>Busmonitoren viser telegrammerne live med navne fra projektet. Filtrér på gruppeadresse eller fysisk adresse, når du leder efter en bestemt afsender.</p>
 <h2>6. Testprotokol</h2>
 <p>Når testen er færdig, laver StyrPro en protokol som PDF med anlæg, dato, hvem der har testet, og resultatet pr. adresse. Den kan sendes direkte fra appen.</p>
+<h2 id="fjernadgang">7. Fjernadgang via Gira S1</h2>
+<p>Sidder der en Gira S1 i anlægget, kan du bruge StyrPro hjemmefra eller fra kontoret. S1 laver en VPN-forbindelse ind i kundens netværk, og så forbinder StyrPro til IP-routeren, præcis som hvis du stod i tavlerummet.</p>
+<h3>Det skal du bruge</h3>
+<ul>
+<li>Gira S1 med firmware 6.1 eller nyere, oprettet i Gira Geräteportal (deviceportal.gira.com), og adgang til den.</li>
+<li>Appen OpenVPN Connect fra App Store. Den er gratis.</li>
+<li>IP-adressen på IP-routeren i kundens netværk, fx 192.168.1.50.</li>
+</ul>
+<h3>Sådan gør du</h3>
+<ol>
+<li>Log ind i Gira Geräteportal, vælg S1 og gå til Fernzugriff / Remote access, VPN.</li>
+<li>Opret en ny VPN-adgang med typen <strong>Eget netværk</strong> (Eigenes Netzwerk erstellen / Create your own network). Den anden type, direkte deltagelse i S1-netværket, virker ikke i OpenVPN Connect på iPhone.</li>
+<li>Hent profilen (.ovpn) og læg den på telefonen. Åbn den, vælg Del, OpenVPN, og tryk Add.</li>
+<li>Slå VPN til i OpenVPN Connect. Vent til der står Connected.</li>
+<li>Åbn StyrPro, skriv IP-routerens lokale IP-adresse, port 3671, og tryk Forbind.</li>
+</ol>
+<h3>Godt at vide</h3>
+<ul>
+<li>StyrPro bruger tunneling med NAT, så det virker gennem VPN uden ekstra opsætning. Routing (multicast) og automatisk søgning efter IP-routere går ikke gennem VPN. Skriv IP-adressen ind.</li>
+<li>Har dit eget net samme adresseområde som kundens, fx 192.168.1.x begge steder, kan telefonen ikke finde vej. Slå wi-fi fra og brug mobildata, eller ret adresseområdet ét af stederne.</li>
+<li>Telegrammerne er lidt langsommere end på stedet, fordi trafikken går via Giras server. Busmonitoren kan derfor halte lidt efter på et travlt anlæg.</li>
+<li>Husk at afbryde i StyrPro og slå VPN fra igen, når du er færdig. Ellers holder du en af IP-routerens tunneler optaget.</li>
+<li>Vi arbejder på at bygge VPN-forbindelsen ind i StyrPro, så du kun skal vælge S1-profilen i appen.</li>
+</ul>
 <h2>Kendte begrænsninger i første version</h2>
 <ul>
 <li>KNX Secure er ikke understøttet endnu.</li>
@@ -177,6 +201,7 @@ SUP = '''
 <details><summary>Appen kan ikke finde min IP-router</summary><p>Tjek at telefonen er på samme netværk som IP-routeren, og at StyrPro har adgang til lokalt netværk under Indstillinger, Anonymitet og sikkerhed, Lokalt netværk. Gæstenet og netværk med klientisolering blokerer ofte for søgningen. Prøv i så fald at skrive IP-adressen ind manuelt.</p></details>
 <details><summary>Tunnelen er optaget</summary><p>IP-routere og IP-interfaces har et begrænset antal tunnelforbindelser. Luk ETS eller andre programmer, der bruger samme tunnel, eller vælg en anden tunnel i routeren.</p></details>
 <details><summary>Importen fejler</summary><p>Kontrollér at filen er en .knxproj eksporteret fra ETS5 eller ETS6, og at adgangskoden er rigtig, hvis projektet er beskyttet. Virker det stadig ikke, så skriv til os.</p></details>
+<details><summary>Kan jeg bruge StyrPro via Gira S1</summary><p>Ja, via S1's VPN og appen OpenVPN Connect. Vælg VPN-typen Eget netværk i Gira Geräteportal. Se <a href="vejledning.html#fjernadgang">Fjernadgang via Gira S1</a> i vejledningen.</p></details>
 <details><summary>Understøtter StyrPro KNX Secure</summary><p>Ikke i første version. Det er planlagt til en senere version.</p></details>
 <details><summary>Hvad koster appen</summary><p>Der kommer en gratis udgave med de grundlæggende funktioner og et Pro-abonnement med det hele. Prisen er ikke fastlagt endnu. Under testen er alt gratis.</p></details>
 <h2>Udgiver</h2>
