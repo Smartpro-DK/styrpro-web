@@ -77,7 +77,7 @@ INDEX = '''
 <section class="dark" id="tester"><div class="wrap two">
 <div>
 <h2>Bliv tester</h2>
-<p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Du får en invitation på mail, når der er en version klar.</p>
+<p class="sub">Inden StyrPro kommer i App Store, skal den testes af folk, der arbejder med KNX til daglig. Testen foregår via Apples TestFlight. Der er en version klar nu, og nye versioner kommer automatisk i TestFlight.</p>
 <ol class="steps">
 <li>Udfyld formularen og tryk Tilmeld. Du får linket til testversionen med det samme, både på siden og på mail.</li>
 <li>Hent Apples app TestFlight fra App Store, og åbn linket på din iPhone eller iPad.</li>
