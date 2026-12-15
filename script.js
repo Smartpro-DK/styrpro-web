@@ -105,10 +105,14 @@
   }
   // Fast telefon, der skifter skærm med trinnene
   var steps=document.querySelectorAll('#steps li'), scr=document.querySelectorAll('#screens .ip-scr');
-  if(steps.length && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ steps.forEach(function(s){s.classList.remove('on')}); e.target.classList.add('on'); var n=+e.target.getAttribute('data-s'); scr.forEach(function(s,i){ s.classList.toggle('on',i===n); }); } }); },{rootMargin:'-45% 0px -45% 0px'});
-    steps.forEach(function(s){ io.observe(s); });
-  } else steps.forEach(function(s){ s.classList.add('on'); });
+  if(steps.length){
+    var pin=document.querySelector('.pin'), cur=-1;
+    function pick(){ var mid=innerHeight/2, best=0, bd=1e9;
+      steps.forEach(function(l,i){ var r=l.getBoundingClientRect(), h=l.querySelector('h3').getBoundingClientRect(); var c=(h.top+r.bottom)/2; var d=Math.abs(c-mid); if(r.top<mid && r.bottom>mid) d=0; if(d<bd){bd=d;best=i;} });
+      if(best!==cur){ cur=best; steps.forEach(function(l,i){ l.classList.toggle('on',i===best); }); scr.forEach(function(x,i){ x.classList.toggle('on',i===+steps[best].getAttribute('data-s')); }); } }
+    function fit(){ if(!pin) return; var sc=Math.min(1,(innerHeight-100)/620); pin.style.setProperty('--ps',sc.toFixed(3)); pin.style.top=Math.max(76,(innerHeight-620*sc)/2)+'px'; }
+    addEventListener('scroll',pick,{passive:true}); addEventListener('resize',function(){ fit(); pick(); }); fit(); pick();
+  }
   // Ind-animationer
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window && !reduce){ var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target);} }); },{threshold:.12}); rv.forEach(function(r){ io2.observe(r); }); }
