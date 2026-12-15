@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '10'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '11'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 HERE = os.path.dirname(os.path.abspath(__file__))
 def head(title, desc, cur):
     def a(href, label, key, cls=''):

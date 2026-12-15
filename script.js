@@ -98,7 +98,9 @@
   // Tilt på hero-scenen
   var st=document.getElementById('stage'), tl=document.getElementById('tilt');
   if(st && tl && !reduce && matchMedia('(pointer:fine)').matches){
-    document.addEventListener('mousemove',function(e){ var r=st.getBoundingClientRect(); var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height; tl.style.transform='rotateY('+(dx*10)+'deg) rotateX('+(-dy*8)+'deg)'; });
+    var hero=st.closest('.hero')||st; function cl(v){ return Math.max(-1,Math.min(1,v)); }
+    hero.addEventListener('mousemove',function(e){ var r=st.getBoundingClientRect(); if(!r.width||!r.height) return; var dx=cl((e.clientX-(r.left+r.width/2))/(r.width/2)), dy=cl((e.clientY-(r.top+r.height/2))/(r.height/2)); tl.style.transform='rotateY('+(dx*6).toFixed(2)+'deg) rotateX('+(-dy*4).toFixed(2)+'deg)'; });
+    hero.addEventListener('mouseleave',function(){ tl.style.transform=''; });
   }
   // Fast telefon, der skifter skærm med trinnene
   var steps=document.querySelectorAll('#steps li'), scr=document.querySelectorAll('#screens .ip-scr');
