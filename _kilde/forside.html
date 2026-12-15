@@ -1,9 +1,14 @@
+<div id="boot" aria-hidden="true"><div class="bwrap">
+<div class="bbtn"><span class="bled"></span>PROG</div>
+<pre id="blog"></pre>
+<small>Tryk for at springe over</small>
+</div></div>
 <section class="hero">
 <canvas id="bus" aria-hidden="true"></canvas>
 <div class="wrap">
 <div>
 <span class="tag"><i></i>Testversion ude nu i TestFlight</span>
-<h1>Fra tavlerum<br>til <span class="hl">aflevering.</span></h1>
+<h1 data-dec>Fra tavlerum<br>til <span class="hl">aflevering.</span></h1>
 <p class="lead">StyrPro er appen til iPhone og iPad, som vi selv har manglet ved idriftsættelse. Den finder IP-routeren, henter ETS-projektet og tester gruppeadresserne med dig rum for rum. Når du går, får kunden en protokol som PDF.</p>
 <div class="btns"><a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#arbejdsgang">Se arbejdsgangen</a></div>
 <div class="chips"><span>ETS6 · ETS5</span><span>IP-router · X1 · S1</span><span>UDP · TCP</span><span>DPT afkodet</span><span>PDF-protokol</span></div>
@@ -46,7 +51,7 @@ __TABS_Busmonitor__
 </div></div>
 
 <section id="arbejdsgang"><div class="wrap">
-<div class="center rv"><span class="kicker">Arbejdsgangen</span><h2>Fem trin. Én telefon.<br>Ingen bærbar på stigen.</h2><p class="sub">Sådan ser en idriftsættelse ud med StyrPro, fra du kommer ind ad døren, til protokollen er sendt.</p></div>
+<div class="center rv"><span class="kicker">Arbejdsgangen</span><h2 data-dec>Fem trin. Én telefon.<br>Ingen bærbar på stigen.</h2><p class="sub">Sådan ser en idriftsættelse ud med StyrPro, fra du kommer ind ad døren, til protokollen er sendt.</p></div>
 <div class="flow">
 <ol class="steps2" id="steps">
 <li data-n="1" data-s="0"><h3>Find IP-routeren</h3><p>StyrPro søger på nettet, ligesom Busforbindelser i ETS, og finder IP-routere, IP-interfaces og fx Gira X1 og S1 med ledige tunneler. Hvert projekt husker sin egen IP-router, og appen forbinder selv, når den kender nettet.</p><div class="mob">__M0__</div></li>
@@ -59,8 +64,16 @@ __TABS_Busmonitor__
 </div>
 </div></section>
 
+
+<section class="stats"><div class="wrap">
+<div class="snum rv"><b data-to="408">0</b><span>gruppeadresser</span></div>
+<div class="snum rv"><b data-to="75">0</b><span>enheder</span></div>
+<div class="snum rv"><b data-to="17">0</b><span>rum</span></div>
+<div class="snum rv"><b data-to="0">0</b><span>bærbare på stigen</span></div>
+<p class="rv">Hver testversion bliver prøvet på et rigtigt hus med rigtige aktorer, før den kommer ud til jer.</p>
+</div></section>
 <section id="funktioner" style="padding-top:40px"><div class="wrap">
-<div class="rv"><span class="kicker">Værktøjskassen</span><h2>Det hele, der hvor du står.</h2><p class="sub">Testversionen bliver bygget ud hver uge. Det her kan den nu.</p></div>
+<div class="rv"><span class="kicker">Værktøjskassen</span><h2 data-dec>Det hele, der hvor du står.</h2><p class="sub">Testversionen bliver bygget ud hver uge. Det her kan den nu.</p></div>
 <div class="bento">
 <div class="tile w4 rv"><div class="glow"></div><span class="ico">L_Data.ind</span><h3>Busmonitor, der taler dansk</h3><p>Afkodede værdier for de almindelige datapunkttyper, fra 1-bit til energi og tid. Filtrér på adresse, afsender, telegramtype eller gentagelser, og se tlg/s, når nogen har lavet en løkke.</p><div class="big" id="bigval">21,5 °C</div></div>
 <div class="tile w2 rv"><span class="ico">PROG</span><h3>Prog-mode med kontrol</h3><p>Find enheder i programmeringstilstand og slå den fra. StyrPro spørger bussen bagefter, ligesom ETS, så du ved, at LED'en faktisk er slukket.</p></div>
@@ -74,10 +87,12 @@ __TABS_Busmonitor__
 </div>
 </div></section>
 
+
+<div class="mega" aria-hidden="true"><div id="mega"><span>GroupValueWrite</span><b>21,5 °C</b><span>L_Data.ind</span><b>Godkendt</b><span>T_Connect</span><b>PROG</b><span>1/1/1</span><b>Til</b><span>GroupValueWrite</span><b>21,5 °C</b><span>L_Data.ind</span><b>Godkendt</b></div></div>
 <section class="home" id="slutbruger"><div class="wrap two">
 <div class="rv">
 <span class="kicker">Slutbrugervisning <span class="exp">Eksperiment</span></span>
-<h2>Når du er gået,<br>skal kunden også kunne noget.</h2>
+<h2 data-dec>Når du er gået,<br>skal kunden også kunne noget.</h2>
 <p class="sub">StyrPro kan lave en enkel betjening ud fra ETS-projektet. Rum og funktioner findes ud fra gruppeadresserne, og du skal ikke tegne noget selv.</p>
 <ul class="list">
 <li><b>Lys, dæmp, gardin og temperatur</b> rum for rum, sorteret efter etage.</li>
@@ -103,7 +118,7 @@ __TABS_Busmonitor__
 </div></section>
 
 <section id="fjernadgang"><div class="wrap">
-<div class="center rv"><span class="kicker">Fjernadgang</span><h2>Fejlfind fra kontoret.</h2><p class="sub">Sidder der en Gira S1 i anlægget, går StyrPro ind via S1's VPN og forbinder til IP-routeren, som om du stod i tavlerummet. TCP-tunneling tåler forsinkelsen.</p></div>
+<div class="center rv"><span class="kicker">Fjernadgang</span><h2 data-dec>Fejlfind fra kontoret.</h2><p class="sub">Sidder der en Gira S1 i anlægget, går StyrPro ind via S1's VPN og forbinder til IP-routeren, som om du stod i tavlerummet. TCP-tunneling tåler forsinkelsen.</p></div>
 <div class="vpn rv">
 <div class="wire"><i></i><i></i><i></i></div>
 <div class="node"><div class="box"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>StyrPro</b><br><small>OpenVPN Connect</small></div>
@@ -115,7 +130,7 @@ __TABS_Busmonitor__
 </div></section>
 
 <section class="tester" id="tester"><div class="wrap">
-<div class="center rv"><span class="kicker">TestFlight</span><h2>Vær med fra starten.</h2><p class="sub">StyrPro skal testes af folk, der arbejder med KNX til daglig. Der er en version klar nu, og nye versioner kommer automatisk.</p></div>
+<div class="center rv"><span class="kicker">TestFlight</span><h2 data-dec>Vær med fra starten.</h2><p class="sub">StyrPro skal testes af folk, der arbejder med KNX til daglig. Der er en version klar nu, og nye versioner kommer automatisk.</p></div>
 <div class="tcard rv">
 <div class="l">
 <h3 style="font-size:26px;margin:0;letter-spacing:-.02em">Sådan gør du</h3>
@@ -148,7 +163,7 @@ __TABS_Busmonitor__
 <section class="smartpro"><div class="wrap two">
 <div class="rv">
 <span class="kicker">Bag StyrPro</span>
-<h2>Lavet af en integrator.</h2>
+<h2 data-dec>Lavet af en integrator.</h2>
 <p class="sub">SmartPro har arbejdet med bygningsautomation på fuld tid siden 2002. Vi programmerer og idriftsætter KNX og DALI i boliger, erhverv, offentlige bygninger og industri, og vi underviser som certificeret KNX Tutor.</p>
 <p class="sub" style="margin-top:14px">StyrPro er værktøjet, vi selv har manglet. Når den er god nok til vores egne opgaver, er den klar til jeres.</p>
 <p style="margin-top:28px"><a class="btn ghost" href="https://smartpro.dk">Besøg smartpro.dk</a></p>

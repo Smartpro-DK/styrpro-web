@@ -93,6 +93,7 @@
       dots=dots.filter(function(o){ o.d+=o.v; if(o.d>o.L) return false; for(var k=0;k<14;k++){ var q=at(o.l,Math.max(0,o.d-k*4)); x.fillStyle='rgba('+o.c+','+(0.9-k*0.06)+')'; x.beginPath(); x.arc(q[0],q[1],k?1.6:2.6,0,7); x.fill(); } return true; });
       if(Math.random()<.06 && dots.length<14) spawn();
       if(!reduce) requestAnimationFrame(draw); }
+    window._busBurst=function(){ for(var j=0;j<5;j++) spawn(); if(reduce) draw(); };
     size(); addEventListener('resize',size); for(var i=0;i<4;i++){ spawn(); dots[i].d=Math.random()*dots[i].L; } draw();
   }
   // Tilt på hero-scenen
@@ -128,4 +129,72 @@
   // Den store værdi i bentoen skifter
   var bv=document.getElementById('bigval');
   if(bv && !reduce){ var vals=['21,5 °C','35 %','2,31 kW','Til','4,8 m/s','412 lux','Tom (igen)'],k=0; setInterval(function(){ bv.textContent=vals[++k%vals.length]; },2200); }
+})();
+
+// ===== Vildere: opstart, hex-afkodning, lys, klik på bussen, tal og kæmpe bånd =====
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HEX='0123456789ABCDEF';
+  // Overskrifter starter som bytes og afkodes til dansk
+  function decode(el){
+    if(el._dec) return; el._dec=1;
+    var nodes=[], w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false), n;
+    while((n=w.nextNode())) if(n.nodeValue.trim()) nodes.push({n:n,t:n.nodeValue});
+    var total=0; nodes.forEach(function(o){ o.o=total; total+=o.t.length; });
+    var t0=performance.now(), dur=Math.min(1400,500+total*18);
+    function f(now){
+      var p=(now-t0)/dur, done=Math.floor(p*total*1.15);
+      nodes.forEach(function(o){ var s=''; for(var i=0;i<o.t.length;i++){ var c=o.t[i]; s+= (o.o+i<done||c===' '||c==='\n')?c:HEX[Math.random()*16|0]; } o.n.nodeValue=s; });
+      if(p<1) requestAnimationFrame(f); else nodes.forEach(function(o){ o.n.nodeValue=o.t; });
+    }
+    requestAnimationFrame(f);
+  }
+  var decs=document.querySelectorAll('[data-dec]');
+  window._decodeH1=function(){ var h=document.querySelector('h1[data-dec]'); if(h&&!reduce) decode(h); };
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target.tagName!=='H1'){ decode(e.target); io.unobserve(e.target);} }); },{threshold:.4});
+    decs.forEach(function(d){ io.observe(d); });
+  }
+  // Opstart som en idriftsættelse
+  var boot=document.getElementById('boot'), html=document.documentElement;
+  if(boot && /\bboot\b/.test(html.className)){
+    var log=document.getElementById('blog'), btn=boot.querySelector('.bbtn');
+    var L=[['> Søger efter IP-routere',' ...'],['  <i>1.1.0</i>  IP-router Tavle 1  192.168.0.14  <b>3 ledige</b>',''],['> Tunnel til 192.168.0.14:3671 som 1.1.159',' ... <b>OK</b>'],['> Importerer projekt.knxproj',' ... <b>408 GA</b>'],['> Programmeringstilstand',' ... <b>slukket. Godt.</b>']];
+    var k=0, out='', ended=false;
+    function end(){ if(ended) return; ended=true; try{sessionStorage.setItem('sb','1')}catch(e){} btn.classList.add('off'); boot.classList.add('out'); setTimeout(function(){ html.className=html.className.replace(/\bboot\b/,''); boot.remove(); window._decodeH1(); },650); }
+    function step(){ if(ended) return; if(k>=L.length){ setTimeout(end,350); return; } out+=L[k][0]+L[k][1]+'\n'; log.innerHTML=out; if(k===L.length-1) btn.classList.add('off'); k++; setTimeout(step,k===1?380:330); }
+    boot.addEventListener('click',end); setTimeout(step,250);
+  } else window._decodeH1();
+  // Lys der følger musen, og lys i kortene
+  if(!reduce && matchMedia('(pointer:fine)').matches && !document.body.classList.contains('sub-page')){
+    var sp=document.createElement('div'); sp.id='spot'; document.body.appendChild(sp);
+    var mx=0,my=0,ax=0,ay=0; addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; sp.style.opacity=1; },{passive:true});
+    (function loop(){ ax+=(mx-ax)*.12; ay+=(my-ay)*.12; sp.style.transform='translate('+ax+'px,'+ay+'px)'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('.tile').forEach(function(t){ t.addEventListener('mousemove',function(e){ var r=t.getBoundingClientRect(); t.style.setProperty('--mx',(e.clientX-r.left)+'px'); t.style.setProperty('--my',(e.clientY-r.top)+'px'); }); });
+  }
+  // Klik på bussen sender et telegram
+  var hero=document.querySelector('.hero');
+  if(hero){
+    var gas=[['1/1/9','Stue loft','Til','01'],['3/2/7','Stue rumtemp.','21,5 °C','0C 33'],['1/2/5','Bad dæmp','35 %','59'],['2/1/4','Kontor gardin','Ned','01'],['0/0/1','Kaffemaskine','Tom (igen)','00'],['4/0/1','Elmåler','2,31 kW','00 E7']], gi=0;
+    hero.addEventListener('click',function(e){
+      if(e.target.closest('a,button,.stage')) return;
+      var r=hero.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, g=gas[gi++%gas.length];
+      var ring=document.createElement('div'); ring.className='ring'; ring.style.left=x+'px'; ring.style.top=y+'px'; hero.appendChild(ring);
+      var b=document.createElement('div'); b.className='blip'; b.style.left=x+'px'; b.style.top=(y-30)+'px'; b.innerHTML='GroupValueWrite <b>'+g[0]+'</b> '+g[2]; hero.appendChild(b);
+      setTimeout(function(){ ring.remove(); b.remove(); },1700);
+      if(window._busBurst) window._busBurst();
+      if(window.addRow) window.addRow('1.1.250',g[0],g[1],g[2],g[3],true);
+    });
+  }
+  // Tal der tæller op
+  var nums=document.querySelectorAll('.snum b[data-to]');
+  if('IntersectionObserver' in window){
+    var io3=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io3.unobserve(e.target); var el=e.target, to=+el.getAttribute('data-to'), t0=performance.now();
+      if(to===0){ var v=9; var iv=setInterval(function(){ el.textContent=v; if(v--<=0) clearInterval(iv); },90); return; }
+      (function f(now){ var p=Math.min(1,(now-t0)/1400); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); })(t0); }); },{threshold:.5});
+    nums.forEach(function(n){ io3.observe(n); });
+  } else nums.forEach(function(n){ n.textContent=n.getAttribute('data-to'); });
+  // Kæmpe bånd følger scroll
+  var mega=document.getElementById('mega');
+  if(mega && !reduce){ var mf=function(){ var r=mega.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; mega.style.transform='translateX('+(-(innerHeight-r.top)*0.7)+'px)'; }; addEventListener('scroll',mf,{passive:true}); mf(); }
 })();

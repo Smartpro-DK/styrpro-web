@@ -322,3 +322,45 @@ body.progmode::after{box-shadow:inset 0 0 120px 10px rgba(255,77,85,.35);animati
 .ip-pdf b{display:block;font-size:12.5px}.ip-pdf small{color:#888;font-size:10px}
 .ip-pdf span{background:#e5484d;color:#fff;font-weight:700;font-size:10px;border-radius:6px;padding:5px 7px}
 .steps2 .mob .iphone{margin:0 auto}
+
+/* ===== Vildere ===== */
+#boot{display:none;position:fixed;inset:0;z-index:60;background:#050608;align-items:center;justify-content:center;cursor:pointer;transition:clip-path .7s cubic-bezier(.7,0,.3,1),opacity .7s}
+html.boot #boot{display:flex}
+html.boot body{overflow:hidden}
+#boot.out{clip-path:circle(0% at 50% 50%);opacity:.6}
+.bwrap{width:min(640px,90vw)}
+.bbtn{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-weight:800;font-size:28px;letter-spacing:2px;color:#e8edf2;border:2px solid #3a4652;border-radius:16px;padding:16px 26px;margin-bottom:26px}
+.bled{width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 22px 6px var(--red);animation:blink .5s infinite}
+.bbtn.off .bled{background:#3e1a1c;box-shadow:none;animation:none}
+#blog{font-family:var(--mono);font-size:15px;line-height:1.7;color:#8fa1b3;min-height:9em;margin:0;white-space:pre-wrap}
+#blog b{color:var(--green);font-weight:600}#blog i{color:var(--amber2);font-style:normal}
+.bwrap small{color:#4a5866;font-family:var(--mono);font-size:12px}
+/* Lys der følger musen */
+#spot{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(242,169,59,.10),transparent 62%);transition:opacity .4s;mix-blend-mode:screen;opacity:0}
+body.sub-page #spot{display:none}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,169,59,.16),transparent 45%)}
+.tile:hover::after{opacity:1}
+/* Klik på bussen */
+.hero{cursor:crosshair}.hero a,.hero button{cursor:pointer}
+.blip{position:absolute;z-index:4;pointer-events:none;font-family:var(--mono);font-size:13px;color:var(--amber2);white-space:nowrap;animation:blip 1.6s ease-out forwards;text-shadow:0 0 12px rgba(242,169,59,.6)}
+.blip b{color:#fff}
+@keyframes blip{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+.ring{position:absolute;z-index:4;pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid var(--amber);border-radius:50%;animation:ring .9s ease-out forwards}
+@keyframes ring{to{transform:scale(14);opacity:0}}
+/* Tal */
+.stats{padding:40px 0 100px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.snum{border-top:1px solid var(--line);padding-top:18px}
+.snum b{display:block;font-size:clamp(54px,8vw,110px);font-weight:850;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#fff,#7f8d9b);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.snum:last-of-type b{background:linear-gradient(180deg,var(--amber2),var(--amber));-webkit-background-clip:text;background-clip:text}
+.snum span{color:var(--muted);font-family:var(--mono);font-size:13px}
+.stats p{grid-column:1/-1;color:#7f8d9b;margin:14px 0 0}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}}
+/* Kæmpe bånd */
+.mega{overflow:hidden;padding:30px 0;border-block:1px solid var(--line);background:#06080a}
+.mega div{display:flex;gap:46px;white-space:nowrap;will-change:transform}
+.mega span,.mega b{font-size:clamp(60px,10vw,150px);font-weight:850;letter-spacing:-.04em;line-height:1}
+.mega span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.mega b{color:var(--amber)}
+/* Afkodning fra hex */
+[data-dec] .hx{color:var(--amber);font-family:var(--mono);font-weight:400}

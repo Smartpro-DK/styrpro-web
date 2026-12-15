@@ -1,7 +1,8 @@
 import os, sys
 OUT = sys.argv[1]
-V = '11'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '12'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 HERE = os.path.dirname(os.path.abspath(__file__))
+BOOT = '<script>try{if(!sessionStorage.getItem("sb")&&!/tilmelding=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>'
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -19,6 +20,7 @@ def head(title, desc, cur):
 <meta name="theme-color" content="#07090c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v={V}">
+{BOOT if cur=='forside' else ''}
 </head>
 <body{bc}>
 <header class="top" id="top"><div class="wrap">
