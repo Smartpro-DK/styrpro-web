@@ -160,10 +160,15 @@
   if(boot && /\bboot\b/.test(html.className)){
     var log=document.getElementById('blog'), btn=boot.querySelector('.bbtn');
     var L=[['> Søger efter IP-routere',' ...'],['  <i>1.1.0</i>  IP-router Tavle 1  192.168.0.14  <b>3 ledige</b>',''],['> Tunnel til 192.168.0.14:3671 som 1.1.159',' ... <b>OK</b>'],['> Importerer projekt.knxproj',' ... <b>408 GA</b>'],['> Programmeringstilstand',' ... <b>slukket. Godt.</b>']];
-    var k=0, out='', ended=false;
-    function end(){ if(ended) return; ended=true; try{sessionStorage.setItem('sb','1')}catch(e){} btn.classList.add('off'); boot.classList.add('out'); setTimeout(function(){ html.className=html.className.replace(/\bboot\b/,''); boot.remove(); window._decodeH1(); },650); }
-    function step(){ if(ended) return; if(k>=L.length){ setTimeout(end,350); return; } out+=L[k][0]+L[k][1]+'\n'; log.innerHTML=out; if(k===L.length-1) btn.classList.add('off'); k++; setTimeout(step,k===1?380:330); }
-    boot.addEventListener('click',end); setTimeout(step,250);
+    var ended=false, shown=-1, t0=performance.now(), T=[250,600,950,1300,1650], END=2150;
+    function end(){ if(ended) return; ended=true; try{sessionStorage.setItem('sb','1')}catch(e){} btn.classList.add('off'); boot.classList.add('out'); setTimeout(function(){ html.className=html.className.replace(/\bboot\b/,''); if(boot.parentNode) boot.parentNode.removeChild(boot); window._decodeH1(); },650); }
+    function tick(){ if(ended) return; var el=performance.now()-t0, n=0; while(n<T.length && el>=T[n]) n++;
+      if(n-1>shown){ shown=n-1; var out=''; for(var j=0;j<=shown;j++) out+=L[j][0]+L[j][1]+'\n'; log.innerHTML=out; if(shown===L.length-1) btn.classList.add('off'); }
+      if(el>=END) end(); }
+    boot.addEventListener('click',end);
+    var iv=setInterval(function(){ tick(); if(ended) clearInterval(iv); },60);
+    (function raf(){ tick(); if(!ended) requestAnimationFrame(raf); })();
+    setTimeout(end,END+200);
   } else window._decodeH1();
   // Lys der følger musen, og lys i kortene
   if(!reduce && matchMedia('(pointer:fine)').matches && !document.body.classList.contains('sub-page')){

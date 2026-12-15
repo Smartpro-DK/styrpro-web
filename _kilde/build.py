@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '12'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '13'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOT = '<script>try{if(!sessionStorage.getItem("sb")&&!/tilmelding=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>'
 def head(title, desc, cur):
