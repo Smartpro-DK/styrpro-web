@@ -70,6 +70,12 @@
   var st=document.getElementById('formstatus'), q=location.search;
   if(st && /tilmelding=tak/.test(q)){ st.hidden=false; st.innerHTML='<b>Tak for tilmeldingen.</b> Sådan kommer du i gang:<ol style="margin:8px 0 6px;padding-left:22px"><li>Hent <a href="https://apps.apple.com/dk/app/testflight/id899247664">TestFlight</a> fra App Store.</li><li>Åbn <a href="https://testflight.apple.com/join/hq24UJw7">testflight.apple.com/join/hq24UJw7</a> på din iPhone eller iPad.</li></ol>Linket er også sendt til dig på mail. Står der, at testen ikke tager imod testere endnu, så venter vi stadig på Apples godkendelse. Prøv igen om et par dage.'; }
   if(st && /tilmelding=fejl/.test(q)){ st.hidden=false; st.textContent='Tilmeldingen gik ikke igennem. Tjek navn og mail, eller skriv til support@styrpro.dk.'; }
+  // Idé-formular under værktøjskassen
+  var io=document.getElementById('ideopen'), ifm=document.getElementById('ideform'), ist=document.getElementById('idestatus');
+  [].forEach.call(document.querySelectorAll('.tnow'),function(e){e.value=Date.now()});
+  if(io&&ifm) io.addEventListener('click',function(e){ e.preventDefault(); ifm.hidden=false; if(ist) ist.hidden=true; var n=document.getElementById('i-note'); if(n) n.focus(); });
+  if(ist && /ide=tak/.test(q)){ ist.hidden=false; ist.textContent='Tak. Din besked er sendt til os.'; }
+  if(ist && /ide=fejl/.test(q)){ ist.hidden=false; ist.textContent='Beskeden gik ikke igennem. Skriv lidt tekst i feltet og prøv igen, eller skriv til support@styrpro.dk.'; if(ifm) ifm.hidden=false; }
 })();
 
 // Version 2: bus i baggrunden, fast telefon, tilt, elpris, rum og ind-animationer.
@@ -129,7 +135,22 @@
     var g=document.getElementById('greet'); if(g) g.textContent=h<5?'God nat':h<10?'Godmorgen':h<12?'God formiddag':h<18?'God eftermiddag':'God aften';
   }
   var tiles=document.getElementById('tiles');
-  if(tiles) tiles.addEventListener('click',function(e){ var t=e.target.closest('div'); if(t&&t.parentNode===tiles) t.classList.toggle('lit'); });
+  var toastEl=document.getElementById('toast');
+  function vsay(m){ if(!toastEl) return; toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(vsay.t); vsay.t=setTimeout(function(){toastEl.classList.remove('show')},2600); }
+  if(tiles) tiles.addEventListener('click',function(e){
+    var t=e.target.closest('div'); if(!t||t.parentNode!==tiles) return;
+    var on=t.classList.toggle('lit'), navn=t.querySelector('b').textContent, sm=t.querySelector('small');
+    if(t.dataset.t){ sm.textContent=on?'22,4 °C · varmer':'22,4 °C'; vsay(navn+': gulvvarme '+(on?'til':'fra')); }
+    else { var n=t.dataset.n; sm.textContent=n+' lys'+(on?' · tændt':''); vsay(navn+': lys '+(on?'tændt':'slukket')); }
+    if(window._busBurst) window._busBurst();
+  });
+  var pills=document.getElementById('pills');
+  if(pills&&tiles) pills.addEventListener('click',function(e){
+    var p=e.target.closest('span'); if(!p) return;
+    [].forEach.call(pills.children,function(x){x.classList.toggle('on',x===p)});
+    var f=p.dataset.f, i=0;
+    [].forEach.call(tiles.children,function(t){ var vis=f?t.dataset.f===f:i<4; t.hidden=!vis; i++; });
+  });
   // Den store værdi i bentoen skifter
   var bv=document.getElementById('bigval');
   if(bv && !reduce){ var vals=['21,5 °C','35 %','2,31 kW','Til','4,8 m/s','412 lux','Tom (igen)'],k=0; setInterval(function(){ bv.textContent=vals[++k%vals.length]; },2200); }

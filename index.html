@@ -8,8 +8,8 @@
 <meta name="description" content="StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.">
 <meta name="theme-color" content="#07090c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=15">
-<script>try{if(document.visibilityState!=="hidden"&&!sessionStorage.getItem("sb")&&!/tilmelding=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=16">
+<script>try{if(document.visibilityState!=="hidden"&&!sessionStorage.getItem("sb")&&!/(tilmelding|ide)=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>
 </head>
 <body>
 <header class="top" id="top"><div class="wrap">
@@ -153,7 +153,17 @@
 <p class="rv">Hver testversion bliver prøvet på et rigtigt hus med rigtige aktorer, før den kommer ud til jer.</p>
 </div></section>
 <section id="funktioner" style="padding-top:40px"><div class="wrap">
-<div class="rv"><span class="kicker">Værktøjskassen</span><h2 data-dec>Det hele, der hvor du står.</h2><p class="sub">Testversionen bliver løbende forbedret. Det her kan den nu. Mangler du noget, eller har du en idé, så <a href="mailto:support@styrpro.dk?subject=Id%C3%A9%20til%20StyrPro">skriv til os</a>.</p></div>
+<div class="rv"><span class="kicker">Værktøjskassen</span><h2 data-dec>Det hele, der hvor du står.</h2><p class="sub">Testversionen bliver løbende forbedret. Det her kan den nu. Mangler du noget, eller har du en idé, så <a href="#ideform" id="ideopen">skriv til os</a>.</p>
+<div id="idestatus" class="note" role="status" hidden></div>
+<form id="ideform" class="ideform" method="post" action="https://form.styrpro.dk/tilmeld.php" hidden>
+<input type="hidden" name="type" value="ide"><input type="hidden" name="t" class="tnow">
+<div class="field"><label for="i-note">Din idé eller det, du mangler</label><textarea id="i-note" name="note" rows="4" required></textarea></div>
+<div class="row2"><div class="field"><label for="i-navn">Navn (valgfrit)</label><input id="i-navn" name="navn" autocomplete="name"></div>
+<div class="field"><label for="i-mail">Mail, hvis vi må svare (valgfrit)</label><input id="i-mail" name="mail" type="email" autocomplete="email"></div></div>
+<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
+<button class="btn primary" type="submit">Send til os</button>
+<p class="fine">Beskeden bliver sendt til os som en mail og bliver ikke gemt på siden.</p>
+</form></div>
 <div class="bento">
 <div class="tile w4 rv"><div class="glow"></div><span class="ico">L_Data.ind</span><h3>Busmonitor, der taler dansk</h3><p>Afkodede værdier for de almindelige datapunkttyper, fra 1-bit til energi og tid. Filtrér på adresse, afsender, telegramtype eller gentagelser, og se tlg/s, når nogen har lavet en løkke.</p><div class="big" id="bigval">21,5 °C</div></div>
 <div class="tile w2 rv"><span class="ico">PROG</span><h3>Prog-mode med kontrol</h3><p>Find enheder i programmeringstilstand og slå den fra. StyrPro spørger bussen bagefter, ligesom ETS, så du ved, at LED'en faktisk er slukket.</p></div>
@@ -191,8 +201,8 @@
 <div class="vt">Villa Solbakken</div>
 <div class="vc">Forbundet</div>
 <div class="glass"><div class="gt"><span>⚡ Elpris</span><span>DK2 · m. moms</span></div><div class="bars" id="bars"></div><small id="cheap">Billigste 3 timer: 01-04</small></div>
-<div class="vpills"><span class="on">Alle</span><span>Hele huset</span><span>Stueplan</span><span>1. sal</span><span>Ude</span></div>
-<div class="vtiles" id="tiles"><div><b>Stue</b><small>3 lys</small></div><div class="lit"><b>Køkken</b><small>4 lys · 2 tændt</small></div><div><b>Forgang</b><small>1 lys</small></div><div><b>Bad</b><small>22,4 °C</small></div></div>
+<div class="vpills" id="pills"><span class="on" data-f="">Alle</span><span data-f="s">Stueplan</span><span data-f="1">1. sal</span><span data-f="u">Ude</span></div>
+<div class="vtiles" id="tiles"><div data-f="s" data-n="3"><b>Stue</b><small>3 lys</small></div><div class="lit" data-f="s" data-n="4"><b>Køkken</b><small>4 lys · tændt</small></div><div data-f="s" data-n="1"><b>Forgang</b><small>1 lys</small></div><div data-f="1" data-t="1"><b>Bad</b><small>22,4 °C</small></div><div data-f="1" data-n="2" hidden><b>Soveværelse</b><small>2 lys</small></div><div data-f="1" data-n="1" hidden><b>Kontor</b><small>1 lys</small></div><div data-f="u" data-n="2" hidden><b>Terrasse</b><small>2 lys</small></div><div data-f="u" data-n="1" hidden><b>Carport</b><small>1 lys</small></div></div>
 </div></div>
 </div>
 </div></section>
@@ -265,5 +275,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body></html>

@@ -369,3 +369,8 @@ body.sub-page #spot{display:none}
 .need li{position:relative;padding:5px 0 5px 24px;color:#b7c2cd;font-size:15.5px}
 .need li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
 .need li:last-child::before{content:"!";color:var(--amber)}
+
+.ideform{background:var(--paper);color:var(--dark);border-radius:20px;padding:26px;margin-top:22px;max-width:720px}
+.ideform .fine{margin:12px 0 0}
+#idestatus{max-width:720px;margin-top:18px}
+.vpills span{cursor:pointer}.vtiles div[hidden]{display:none}

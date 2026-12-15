@@ -4,7 +4,9 @@
 $til   = 'test@styrpro.dk';
 $retur = 'http://styrpro.dk/'; // GitHub sender videre til https, når HTTPS er slået til
 
-function tilbage($status) { global $retur; header('Location: ' . $retur . '?tilmelding=' . $status . '#tester', true, 303); exit; }
+// type=ide: idé eller mangel fra forsiden (kun tekst, mail valgfri, intet autosvar)
+$ide = isset($_POST['type']) && $_POST['type'] === 'ide';
+function tilbage($status) { global $retur, $ide; header('Location: ' . $retur . ($ide ? '?ide=' : '?tilmelding=') . $status . ($ide ? '#funktioner' : '#tester'), true, 303); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') tilbage('fejl');
 
 // Spamfælde: feltet er skjult for mennesker
@@ -22,12 +24,18 @@ $gw    = felt('gateway', 150);
 $ets   = felt('ets', 30);
 $note  = felt('note', 2000);
 
-if ($navn === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL)) tilbage('fejl');
+if ($ide) { if ($note === '' || ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL))) tilbage('fejl'); }
+elseif ($navn === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL)) tilbage('fejl');
 $navn1 = str_replace("\n", ' ', $navn);
 
 $tekst = "Ny testertilmelding fra styrpro.dk\n\n"
   . "Navn: $navn1\nMail: $mail\nFirma: $firma\nEnhed: $enhed\nIP-router/IP-interface: $gw\nETS-version: $ets\n\nBemærkning:\n$note\n";
 $emne = '=?UTF-8?B?' . base64_encode('Tester til StyrPro: ' . $navn1) . '?=';
+if ($ide) {
+  $tekst = "Ny idé eller mangel fra styrpro.dk\n\nNavn: $navn1\nMail: $mail\n\n$note\n";
+  $emne  = '=?UTF-8?B?' . base64_encode('Idé til StyrPro' . ($navn1 !== '' ? ': ' . $navn1 : '')) . '?=';
+  if ($mail === '') $mail = 'support@styrpro.dk';
+}
 
 // Simply anbefaler websmtp.simply.com med login frem for mail(), ellers ender mailen som spam eller forsvinder.
 // Login ligger i ../smtp-login.php uden for webmappen: <?php return ['bruger' => 'support@styrpro.dk', 'kode' => '...'];
@@ -60,6 +68,7 @@ $data = "From: StyrPro <$fra>\r\nTo: <$til>\r\nReply-To: <$mail>\r\nSubject: $em
   . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
   . chunk_split(base64_encode($tekst));
 if (!smtp_send($login, $fra, $til, $data)) tilbage('fejl');
+if ($ide) tilbage('tak');
 
 // Bekræftelse til testeren med TestFlight-linket. Fejler den, er tilmeldingen stadig modtaget.
 $tf  = 'https://testflight.apple.com/join/hq24UJw7';
