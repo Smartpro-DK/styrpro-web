@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privatlivspolitik · StyrPro</title>
-<meta name="claude:search" content="Hjemmeside for StyrPro, en kommende iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg. Mørk forside med en lille animeret busmonitor og en lampe man kan tænde, funktionsoversigt, testertilmelding, vejledning, support og privatlivspolitik.">
+<meta name="claude:search" content="Hjemmeside for StyrPro, en iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg fra SmartPro. Mørk forside med animeret bus, iPhone og iPad med app-tegninger, arbejdsgang i fem trin, slutbrugervisning med elpris, fjernadgang via Gira S1, testertilmelding, vejledning, support og privatlivspolitik.">
 <meta name="description" content="Privatlivspolitik for StyrPro.">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#07090c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="sub-page">
+<header class="top" id="top"><div class="wrap">
 <span class="logo"><button class="led" id="logoled" type="button" title="Prog-LED. Prøv at trykke." aria-label="Prog-LED"></button><a href="./">StyrPro</a></span>
-<nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html">Vejledning</a><a href="support.html">Support</a><a href="./#tester">Bliv tester</a></nav>
+<nav><a href="./#arbejdsgang" class="hide-s">Sådan virker den</a><a href="vejledning.html">Vejledning</a><a href="support.html" class="hide-s">Support</a><a href="./#tester" class="cta">Bliv tester</a></nav>
 </div></header>
 
 <div class="page-head"><div class="wrap"><h1>Privatlivspolitik</h1><p>Gælder for appen StyrPro og hjemmesiden styrpro.dk. Senest opdateret december 2026.</p></div></div>
-<section><div class="wrap prose">
+<section class="paper"><div class="wrap prose">
 <h2>Kort fortalt</h2>
 <ul>
 <li>StyrPro gemmer dine projekter og testresultater på din egen enhed.</li>
@@ -32,6 +32,8 @@
 <p>ETS-projekter, gruppeadresser, testresultater og protokoller gemmes lokalt på din iPhone eller iPad. Har du slået iCloud-backup til, indgår de i din egen backup hos Apple. Vi har ikke adgang til dem.</p>
 <h3>Netværk</h3>
 <p>Appen forbinder til KNX IP-routere og IP-interfaces på dit lokale netværk. Den trafik går direkte mellem din enhed og anlægget og bliver ikke sendt til os.</p>
+<h3>Elpris i slutbrugervisningen</h3>
+<p>Slår du slutbrugervisningen til, henter appen spotpriser fra Energi Data Service, som drives af Energinet. Appen sender kun prisområdet (DK1 eller DK2) og tidsrummet med. Målinger fra anlægget og et eventuelt baggrundsbillede bliver på din enhed.</p>
 <h3>Protokoller og deling</h3>
 <p>Når du sender en testprotokol fra appen, bruger den iOS' egen deling. Du bestemmer selv, hvem der modtager den.</p>
 <h3>Køb</h3>
@@ -50,10 +52,10 @@
 </div></section>
 <footer><div class="wrap">
 <div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
-<a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
-<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<a href="vejledning.html">Vejledning</a> · <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira, Gira X1 og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 </body></html>

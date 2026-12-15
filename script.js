@@ -32,7 +32,7 @@
       r.innerHTML='<div class="l1"><span class="ar">'+(mine||ctl?'↗':'↙')+'</span><span class="tm">'+t()+'</span><b class="sv">'+esc(svc||'GroupValueWrite')+'</b>'+(ctl?'':'<b class="vl">'+esc(val)+'</b>')+'</div>'+
         '<div class="l2"><span>'+src+' → <b>'+ga+'</b> <em>'+esc(name)+'</em></span>'+(ctl?'':'<small>'+hex+'</small>')+'</div>';
       rows.insertBefore(r, rows.firstChild);
-      while(rows.children.length>9) rows.removeChild(rows.lastChild);
+      while(rows.children.length>8) rows.removeChild(rows.lastChild);
       count++; var now=Date.now(); stamps.push(now); stamps=stamps.filter(function(x){return now-x<10000});
       if(cEl) cEl.textContent=count; if(rEl) rEl.textContent=(stamps.length/10).toFixed(1).replace('.',',');
     };
@@ -41,20 +41,6 @@
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reduce) setInterval(next, 1700);
 
-    var sw=document.getElementById('sw'), lamp=document.getElementById('lamp'), dim=document.getElementById('dim');
-    sw.addEventListener('click',function(){
-      var on = sw.getAttribute('aria-pressed')!=='true';
-      sw.setAttribute('aria-pressed', on);
-      lamp.classList.toggle('on', on);
-      lamp.style.opacity = on ? Math.max(.25, dim.value/100) : 1;
-      addRow('1.1.250','1/1/9','Din test: Lys',on?'Til':'Fra',on?'01':'00',true);
-    });
-    dim.addEventListener('change',function(){
-      var on = dim.value>0;
-      sw.setAttribute('aria-pressed', on); lamp.classList.toggle('on', on);
-      lamp.style.opacity = on ? Math.max(.25, dim.value/100) : 1;
-      addRow('1.1.250','1/2/9','Din test: Dæmp',dim.value+' %',('0'+Math.round(dim.value*2.55).toString(16).toUpperCase()).slice(-2),true);
-    });
   }
 
   // Prog-knappen i bunden. Alle der har idriftsat KNX, har trykket på den et par tusinde gange.
@@ -72,6 +58,7 @@
     if(n>=3){ on=false; }
     if(prog) prog.classList.toggle('on',on);
     if(logoled) logoled.classList.toggle('prog',on);
+    document.body.classList.toggle('progmode',on);
     say(on ? lines[Math.min(n,2)] : (n>=3?lines[3]:'Programmeringstilstand slået fra. Godt.'));
     if(on) n++; else if(n>=3) n=0;
   }
@@ -83,4 +70,60 @@
   var st=document.getElementById('formstatus'), q=location.search;
   if(st && /tilmelding=tak/.test(q)){ st.hidden=false; st.innerHTML='<b>Tak for tilmeldingen.</b> Sådan kommer du i gang:<ol style="margin:8px 0 6px;padding-left:22px"><li>Hent <a href="https://apps.apple.com/dk/app/testflight/id899247664">TestFlight</a> fra App Store.</li><li>Åbn <a href="https://testflight.apple.com/join/hq24UJw7">testflight.apple.com/join/hq24UJw7</a> på din iPhone eller iPad.</li></ol>Linket er også sendt til dig på mail. Står der, at testen ikke tager imod testere endnu, så venter vi stadig på Apples godkendelse. Prøv igen om et par dage.'; }
   if(st && /tilmelding=fejl/.test(q)){ st.hidden=false; st.textContent='Tilmeldingen gik ikke igennem. Tjek navn og mail, eller skriv til support@styrpro.dk.'; }
+})();
+
+// Version 2: bus i baggrunden, fast telefon, tilt, elpris, rum og ind-animationer.
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top=document.getElementById('top');
+  if(top && !document.body.classList.contains('sub-page')){
+    var onS=function(){ top.classList.toggle('solid', scrollY>40); }; onS(); addEventListener('scroll',onS,{passive:true});
+  }
+  // Buslinjer med telegrammer, der løber
+  var c=document.getElementById('bus');
+  if(c && c.getContext){
+    var x=c.getContext('2d'), W,H,lines=[],dots=[],dpr=Math.min(2,window.devicePixelRatio||1);
+    function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+      lines=[]; var n=Math.max(5,Math.round(H/110)); for(var i=0;i<n;i++){ var y=(i+.5)*H/n; var pts=[[0,y]],cx=0; while(cx<W){ cx+=120+Math.random()*260; var ny=y+(Math.random()<.35?(Math.random()<.5?-1:1)*H/n*.5:0); pts.push([cx,pts[pts.length-1][1]]); pts.push([cx,ny]); y=ny; } lines.push(pts);} }
+    function len(p){ var L=0; for(var i=1;i<p.length;i++) L+=Math.abs(p[i][0]-p[i-1][0])+Math.abs(p[i][1]-p[i-1][1]); return L; }
+    function at(p,d){ for(var i=1;i<p.length;i++){ var s=Math.abs(p[i][0]-p[i-1][0])+Math.abs(p[i][1]-p[i-1][1]); if(d<=s){ var t=s?d/s:0; return [p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t]; } d-=s; } return p[p.length-1]; }
+    function spawn(){ var l=lines[Math.floor(Math.random()*lines.length)]; dots.push({l:l,d:0,L:len(l),v:2+Math.random()*3,c:Math.random()<.75?'242,169,59':(Math.random()<.5?'74,143,231':'176,110,224')}); }
+    function draw(){ x.clearRect(0,0,W,H); x.lineWidth=1; x.strokeStyle='rgba(255,255,255,.055)';
+      lines.forEach(function(p){ x.beginPath(); x.moveTo(p[0][0],p[0][1]); for(var i=1;i<p.length;i++) x.lineTo(p[i][0],p[i][1]); x.stroke(); });
+      dots=dots.filter(function(o){ o.d+=o.v; if(o.d>o.L) return false; for(var k=0;k<14;k++){ var q=at(o.l,Math.max(0,o.d-k*4)); x.fillStyle='rgba('+o.c+','+(0.9-k*0.06)+')'; x.beginPath(); x.arc(q[0],q[1],k?1.6:2.6,0,7); x.fill(); } return true; });
+      if(Math.random()<.06 && dots.length<14) spawn();
+      if(!reduce) requestAnimationFrame(draw); }
+    size(); addEventListener('resize',size); for(var i=0;i<4;i++){ spawn(); dots[i].d=Math.random()*dots[i].L; } draw();
+  }
+  // Tilt på hero-scenen
+  var st=document.getElementById('stage'), tl=document.getElementById('tilt');
+  if(st && tl && !reduce && matchMedia('(pointer:fine)').matches){
+    document.addEventListener('mousemove',function(e){ var r=st.getBoundingClientRect(); var dx=(e.clientX-(r.left+r.width/2))/r.width, dy=(e.clientY-(r.top+r.height/2))/r.height; tl.style.transform='rotateY('+(dx*10)+'deg) rotateX('+(-dy*8)+'deg)'; });
+  }
+  // Fast telefon, der skifter skærm med trinnene
+  var steps=document.querySelectorAll('#steps li'), scr=document.querySelectorAll('#screens .ip-scr');
+  if(steps.length && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ steps.forEach(function(s){s.classList.remove('on')}); e.target.classList.add('on'); var n=+e.target.getAttribute('data-s'); scr.forEach(function(s,i){ s.classList.toggle('on',i===n); }); } }); },{rootMargin:'-45% 0px -45% 0px'});
+    steps.forEach(function(s){ io.observe(s); });
+  } else steps.forEach(function(s){ s.classList.add('on'); });
+  // Ind-animationer
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){ var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target);} }); },{threshold:.12}); rv.forEach(function(r){ io2.observe(r); }); }
+  else rv.forEach(function(r){ r.classList.add('in'); });
+  // Elpris i kvarterer, opdigtet men med en realistisk dagskurve
+  var bars=document.getElementById('bars');
+  if(bars){
+    var h=new Date().getHours(), p=[], i;
+    for(i=0;i<24;i++){ var v=1.7+0.3*Math.sin((i-4)/24*6.28)+ (i>=7&&i<=9?0.9:0)+(i>=17&&i<=20?1.4:0)-(i>=1&&i<=4?0.55:0)+Math.random()*0.15; p.push(Math.max(.25,v)); }
+    var best=0,bs=99; for(i=0;i<22;i++){ var s=p[i]+p[i+1]+p[i+2]; if(s<bs){bs=s;best=i;} }
+    var mx=Math.max.apply(null,p);
+    p.forEach(function(v,i){ var b=document.createElement('i'); b.style.height=(v/mx*100)+'%'; if(i>=best&&i<best+3) b.className='c'; if(i===h) b.className='now'; bars.appendChild(b); });
+    var ch=document.getElementById('cheap'); if(ch) ch.textContent='Billigste 3 timer: '+String(best).padStart(2,'0')+'-'+String(best+3).padStart(2,'0')+', i snit '+(bs/3).toFixed(2).replace('.',',')+' kr./kWh';
+    var g=document.getElementById('greet'); if(g) g.textContent=h<5?'God nat':h<10?'Godmorgen':h<12?'God formiddag':h<18?'God eftermiddag':'God aften';
+  }
+  var tiles=document.getElementById('tiles');
+  if(tiles) tiles.addEventListener('click',function(e){ var t=e.target.closest('div'); if(t&&t.parentNode===tiles) t.classList.toggle('lit'); });
+  // Den store værdi i bentoen skifter
+  var bv=document.getElementById('bigval');
+  if(bv && !reduce){ var vals=['21,5 °C','35 %','2,31 kW','Til','4,8 m/s','412 lux','Tom (igen)'],k=0; setInterval(function(){ bv.textContent=vals[++k%vals.length]; },2200); }
 })();

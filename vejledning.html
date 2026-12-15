@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vejledning · StyrPro</title>
-<meta name="claude:search" content="Hjemmeside for StyrPro, en kommende iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg. Mørk forside med en lille animeret busmonitor og en lampe man kan tænde, funktionsoversigt, testertilmelding, vejledning, support og privatlivspolitik.">
+<meta name="claude:search" content="Hjemmeside for StyrPro, en iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg fra SmartPro. Mørk forside med animeret bus, iPhone og iPad med app-tegninger, arbejdsgang i fem trin, slutbrugervisning med elpris, fjernadgang via Gira S1, testertilmelding, vejledning, support og privatlivspolitik.">
 <meta name="description" content="Sådan kommer du i gang med StyrPro.">
-<meta name="theme-color" content="#0f1720">
+<meta name="theme-color" content="#07090c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="sub-page">
+<header class="top" id="top"><div class="wrap">
 <span class="logo"><button class="led" id="logoled" type="button" title="Prog-LED. Prøv at trykke." aria-label="Prog-LED"></button><a href="./">StyrPro</a></span>
-<nav><a href="./#funktioner" class="hide-s">Funktioner</a><a href="vejledning.html" aria-current="page">Vejledning</a><a href="support.html">Support</a><a href="./#tester">Bliv tester</a></nav>
+<nav><a href="./#arbejdsgang" class="hide-s">Sådan virker den</a><a href="vejledning.html" aria-current="page">Vejledning</a><a href="support.html" class="hide-s">Support</a><a href="./#tester" class="cta">Bliv tester</a></nav>
 </div></header>
 
 <div class="page-head"><div class="wrap"><h1>Vejledning</h1><p>Kom i gang med StyrPro. Vejledningen bliver udbygget, efterhånden som appen bliver færdig.</p></div></div>
-<section><div class="wrap prose">
+<section class="paper"><div class="wrap prose">
 <p class="note">StyrPro er under udvikling. Det, der står her, beskriver første testversion og kan ændre sig undervejs.</p>
 <h2>1. Før du starter</h2>
 <ul>
 <li>iPhone eller iPad med iOS/iPadOS 17 eller nyere.</li>
-<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen, eller adgang via VPN (se afsnit 7).</li>
+<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen, eller adgang via VPN (se afsnit 8).</li>
 <li>Projektet eksporteret fra ETS6 eller ETS5 som .knxproj.</li>
 <li>Er projektet beskyttet med adgangskode i ETS, spørger StyrPro efter den ved import. Adgangskoden gemmes i nøgleringen på telefonen, så projektet kan åbnes igen næste gang.</li>
 </ul>
@@ -103,10 +103,10 @@
 </div></section>
 <footer><div class="wrap">
 <div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
-<a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
-<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
+<a href="vejledning.html">Vejledning</a> · <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
+<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira, Gira X1 og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 </body></html>
