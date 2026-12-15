@@ -9,7 +9,7 @@
 <div>
 <span class="tag"><i></i>Testversion ude nu i TestFlight</span>
 <h1 data-dec>Fra tavlerum<br>til <span class="hl">aflevering.</span></h1>
-<p class="lead">StyrPro er appen til iPhone og iPad, som vi selv har manglet ved idriftsættelse. Den finder IP-routeren, henter ETS-projektet og tester gruppeadresserne med dig én ad gangen. Når du går, får kunden en protokol som PDF.</p>
+<p class="lead">StyrPro er appen til iPhone og iPad, som vi selv har manglet ved idriftsættelse. Den finder IP-routeren, læser dit importerede ETS-projekt og tester gruppeadresserne med dig én ad gangen. Når du går, får kunden en protokol som PDF.</p>
 <div class="btns"><a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#arbejdsgang">Se arbejdsgangen</a></div>
 <div class="chips"><span>ETS6 · ETS5</span><span>IP-router · X1 · S1</span><span>UDP · TCP</span><span>DPT afkodet</span><span>PDF-protokol</span></div>
 </div>
@@ -55,7 +55,7 @@ __TABS_Busmonitor__
 <div class="flow">
 <ol class="steps2" id="steps">
 <li data-n="1" data-s="0"><h3>Find IP-routeren</h3><p>StyrPro søger på nettet, ligesom Busforbindelser i ETS, og finder IP-routere, IP-interfaces og fx Gira X1 og S1 med ledige tunneler. Hvert projekt husker sin egen IP-router, og appen forbinder selv, når den kender nettet.</p><div class="mob">__M0__</div></li>
-<li data-n="2" data-s="1"><h3>Hent ETS-projektet</h3><p>Importér <code>.knxproj</code> fra ETS6 eller ETS5, også med adgangskode. Gruppeadresser, rum, enheder og datapunkttyper kommer med. Mangler en adresse sin DPT, bruges typen fra gruppeobjekterne.</p><div class="mob">__M1__</div></li>
+<li data-n="2" data-s="1"><h3>Importér ETS-projektet</h3><p>Eksportér projektet fra ETS, læg <code>.knxproj</code> på telefonen, og importér den i StyrPro. Det virker med ETS6 og ETS5, også med adgangskode. Gruppeadresser, rum, enheder og datapunkttyper kommer med. Mangler en adresse sin DPT, bruges typen fra gruppeobjekterne.</p><div class="mob">__M1__</div></li>
 <li data-n="3" data-s="2"><h3>Test én adresse ad gangen</h3><p>Send og læs, og se statusadressen svare. Marker hver adresse som <b>Godkendt</b>, <b>Virker ikke</b> eller <b>Opfølgning</b>, skriv en note, og tryk Godkend og næste. Centrale funktioner som Sluk alt skal bekræftes først.</p><div class="mob">__M2__</div></li>
 <li data-n="4" data-s="3"><h3>Hold øje med bussen</h3><p>Busmonitoren viser værdier med enhed og navne fra projektet. <code>0C 33</code> bliver til 21,5 °C. Styretelegrammer står i lilla. Eksportér som CSV eller ETS-XML.</p><div class="mob">__M3__</div></li>
 <li data-n="5" data-s="4"><h3>Aflever med protokol</h3><p>Protokollen kommer som PDF med jeres logo, sagsnummer og resultat pr. adresse. Det, der ikke er testet, står der også, så ingen er i tvivl. Plads til underskrift fra både integrator og kunde.</p><div class="mob">__M4__</div></li>
