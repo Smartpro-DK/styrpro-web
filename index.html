@@ -8,7 +8,7 @@
 <meta name="description" content="StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.">
 <meta name="theme-color" content="#07090c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script>try{if(document.visibilityState!=="hidden"&&!sessionStorage.getItem("sb")&&!/tilmelding=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 <div>
 <span class="tag"><i></i>Testversion ude nu i TestFlight</span>
 <h1 data-dec>Fra tavlerum<br>til <span class="hl">aflevering.</span></h1>
-<p class="lead">StyrPro er appen til iPhone og iPad, som vi selv har manglet ved idriftsættelse. Den finder IP-routeren, læser dit importerede ETS-projekt og tester gruppeadresserne med dig én ad gangen. Når du går, får kunden en protokol som PDF.</p>
+<p class="lead">StyrPro er appen til iPhone og iPad for elektrikere og integratorer, der arbejder med KNX. Vi har selv manglet den ved idriftsættelse. Den finder IP-routeren, læser dit importerede ETS-projekt og tester gruppeadresserne med dig én ad gangen. Når du går, får kunden en protokol som PDF.</p>
 <div class="btns"><a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#arbejdsgang">Se arbejdsgangen</a></div>
 <div class="chips"><span>ETS6 · ETS5</span><span>IP-router · X1 · S1</span><span>UDP · TCP</span><span>DPT afkodet</span><span>PDF-protokol</span></div>
 </div>
@@ -198,7 +198,7 @@
 </div></section>
 
 <section id="fjernadgang"><div class="wrap">
-<div class="center rv"><span class="kicker">Fjernadgang</span><h2 data-dec>Fejlfind fra kontoret.</h2><p class="sub">Det virker allerede i dag. Sidder der en Gira S1 i anlægget, går StyrPro ind via S1's VPN og forbinder til IP-routeren, som om du stod i tavlerummet. TCP-tunneling tåler forsinkelsen.</p></div>
+<div class="center rv"><span class="kicker">Fjernadgang</span><h2 data-dec>Fejlfind fra kontoret.</h2><p class="sub">Det virker allerede i dag. Sidder der en Gira S1 i anlægget, går StyrPro ind via S1's VPN og forbinder til IP-routeren, som om du stod i tavlerummet. Kan IP-routeren TCP, tåler forbindelsen forsinkelsen bedre.</p></div>
 <div class="vpn rv">
 <div class="wire"><i></i><i></i><i></i></div>
 <div class="node"><div class="box"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>StyrPro</b><br><small>OpenVPN Connect</small></div>
@@ -210,7 +210,7 @@
 </div></section>
 
 <section class="tester" id="tester"><div class="wrap">
-<div class="center rv"><span class="kicker">TestFlight</span><h2 data-dec>Vær med fra starten.</h2><p class="sub">StyrPro skal testes af folk, der arbejder med KNX til daglig. Der er en version klar nu, og nye versioner kommer automatisk.</p></div>
+<div class="center rv"><span class="kicker">TestFlight</span><h2 data-dec>Vær med fra starten.</h2><p class="sub">StyrPro skal testes af folk, der arbejder med KNX til daglig. Har du KNX i dit eget hus og adgang til ETS-projektet, er du også velkommen. Der er en version klar nu, og nye versioner kommer automatisk.</p></div>
 <div class="tcard rv">
 <div class="l">
 <h3 style="font-size:26px;margin:0;letter-spacing:-.02em">Sådan gør du</h3>
@@ -219,6 +219,13 @@
 <li>Hent Apples app TestFlight fra App Store, og åbn linket på din iPhone eller iPad.</li>
 <li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
 </ol>
+<h3 style="font-size:20px;margin:8px 0 10px">Det skal du bruge</h3>
+<ul class="need">
+<li>iPhone eller iPad med iOS 17 eller nyere.</li>
+<li>En KNX IP-router eller et IP-interface på samme net som telefonen, eller adgang via Gira S1.</li>
+<li>ETS-projektet som .knxproj fra ETS6 eller ETS5.</li>
+<li>StyrPro erstatter ikke ETS. Parametre og download laver du stadig i ETS.</li>
+</ul>
 <p style="color:#6f8296;font-size:14px;margin:6px 0 0">Under testen er alt gratis. Der kommer senere en gratis udgave og et Pro-abonnement.</p>
 </div>
 <div class="r">
@@ -258,5 +265,5 @@
 <button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=14"></script>
+<script src="script.js?v=15"></script>
 </body></html>

@@ -365,3 +365,7 @@ body.sub-page #spot{display:none}
 .mega b{color:var(--amber)}
 /* Afkodning fra hex */
 [data-dec] .hx{color:var(--amber);font-family:var(--mono);font-weight:400}
+.need{list-style:none;padding:0;margin:0 0 14px}
+.need li{position:relative;padding:5px 0 5px 24px;color:#b7c2cd;font-size:15.5px}
+.need li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.need li:last-child::before{content:"!";color:var(--amber)}
