@@ -1,6 +1,6 @@
 import os, sys
 OUT = sys.argv[1]
-V = '16'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
+V = '17'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOT = '<script>try{if(document.visibilityState!=="hidden"&&!sessionStorage.getItem("sb")&&!/(tilmelding|ide)=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>'
 SITE = 'https://styrpro.dk/'
