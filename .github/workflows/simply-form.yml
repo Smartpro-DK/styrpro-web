@@ -1,0 +1,84 @@
+# Lægger _form/tilmeld.php op på Simply (form.styrpro.dk), når filen ændres på main.
+#
+# Kræver tre secrets under Settings → Secrets and variables → Actions:
+#   SIMPLY_FTP_SERVER    fx linux123.unoeuro-server.com (står i Simplys kontrolpanel under FTP)
+#   SIMPLY_FTP_USER      FTP-brugeren
+#   SIMPLY_FTP_PASSWORD  adgangskoden
+# Valgfri variabel (fanen Variables): SIMPLY_FTP_PATH, mappen set fra FTP-brugerens rod.
+#   Standard er /form/. Starter FTP-brugeren allerede i /form, så sæt den til /.
+#
+# Kun tilmeld.php bliver uploadet. smtp-login.php ligger uden for repoet og bliver ikke rørt.
+# Forbindelsen kræver TLS (FTPS), så login aldrig sendes i klartekst.
+
+name: Formular til Simply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_form/tilmeld.php'
+      - '.github/workflows/simply-form.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simply-form
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tjek at secrets findes
+        id: tjek
+        env:
+          SERVER: ${{ secrets.SIMPLY_FTP_SERVER }}
+          BRUGER: ${{ secrets.SIMPLY_FTP_USER }}
+          KODE: ${{ secrets.SIMPLY_FTP_PASSWORD }}
+        run: |
+          if [ -z "$SERVER" ] || [ -z "$BRUGER" ] || [ -z "$KODE" ]; then
+            echo "::warning::FTP-secrets mangler. Opret SIMPLY_FTP_SERVER, SIMPLY_FTP_USER og SIMPLY_FTP_PASSWORD, og kør workflowet igen under Actions."
+            echo "klar=nej" >> "$GITHUB_OUTPUT"
+          else
+            echo "klar=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tjek PHP-syntaks
+        if: steps.tjek.outputs.klar == 'ja'
+        run: php -l _form/tilmeld.php
+
+      - name: Upload via FTPS
+        if: steps.tjek.outputs.klar == 'ja'
+        env:
+          SERVER: ${{ secrets.SIMPLY_FTP_SERVER }}
+          BRUGER: ${{ secrets.SIMPLY_FTP_USER }}
+          KODE: ${{ secrets.SIMPLY_FTP_PASSWORD }}
+          STI: ${{ vars.SIMPLY_FTP_PATH || '/form/' }}
+        run: |
+          umask 077
+          printf 'machine %s login %s password %s\n' "$SERVER" "$BRUGER" "$KODE" > "$RUNNER_TEMP/netrc"
+          case "$STI" in */) ;; *) STI="$STI/";; esac
+          case "$STI" in /*) ;; *) STI="/$STI";; esac
+          curl --fail --show-error --silent --ssl-reqd --tlsv1.2 \
+               --netrc-file "$RUNNER_TEMP/netrc" \
+               --ftp-create-dirs --retry 3 --retry-delay 5 \
+               -T _form/tilmeld.php "ftp://$SERVER$STI"
+          rm -f "$RUNNER_TEMP/netrc"
+          echo "Uploadet til $STI"
+
+      - name: Tjek at formularen svarer rigtigt
+        if: steps.tjek.outputs.klar == 'ja'
+        run: |
+          # En GET skal give 303 tilbage til https://styrpro.dk/?tilmelding=fejl#tester
+          sleep 3
+          LOC=$(curl -s -o /dev/null -w '%{redirect_url}' https://form.styrpro.dk/tilmeld.php)
+          echo "Location: $LOC"
+          case "$LOC" in
+            https://styrpro.dk/\?tilmelding=fejl*) echo "OK: den nye version kører." ;;
+            *) echo "::error::Uventet svar fra form.styrpro.dk/tilmeld.php: '$LOC'. Tjek SIMPLY_FTP_PATH."; exit 1 ;;
+          esac

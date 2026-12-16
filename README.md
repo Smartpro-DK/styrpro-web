@@ -8,3 +8,4 @@ Statisk hjemmeside til StyrPro. Ingen byggetrin, ingen cookies, ingen eksterne s
 - `robots.txt` og `sitemap.xml` ligger i roden. Kommer der en ny side, så tilføj den i `sitemap.xml` og i `PATHS` i `build.py`.
 - Skal hostes fra et offentligt repo med GitHub Pages (GitHub Free kan ikke køre Pages fra et privat repo).
 - Testertilmeldingen og idé-formularen poster til https://form.styrpro.dk/tilmeld.php (Simply webhotel, mappe /form). Kilden ligger i `_form/tilmeld.php`. Den sender en mail til test@styrpro.dk og redirecter tilbage med ?tilmelding=tak eller fejl.
+- `tilmeld.php` lægges automatisk op på Simply af `.github/workflows/simply-form.yml`, når filen ændres på main. Det kræver secrets `SIMPLY_FTP_SERVER`, `SIMPLY_FTP_USER` og `SIMPLY_FTP_PASSWORD` (og evt. variablen `SIMPLY_FTP_PATH`, standard `/form/`). Kan også køres manuelt under Actions.
