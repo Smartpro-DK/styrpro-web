@@ -3,6 +3,24 @@ OUT = sys.argv[1]
 V = '16'  # hæv ved ændring i style.css/script.js, så browsere henter den nye
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOT = '<script>try{if(document.visibilityState!=="hidden"&&!sessionStorage.getItem("sb")&&!/(tilmelding|ide)=/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.className+=" boot"}catch(e){}</script>'
+SITE = 'https://styrpro.dk/'
+PATHS = {'forside':'', 'vej':'vejledning.html', 'sup':'support.html', 'priv':'privatliv.html'}
+LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StyrPro","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS 17, iPadOS 17","inLanguage":"da","url":"https://styrpro.dk/","image":"https://styrpro.dk/og.jpg","description":"App til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg.","offers":{"@type":"Offer","price":"0","priceCurrency":"DKK"},"publisher":{"@type":"Organization","name":"SmartPro ApS","url":"https://smartpro.dk","vatID":"DK42953466"}}</script>'''
+def meta(title, desc, cur):
+    if cur not in PATHS: return '<meta name="robots" content="noindex">'
+    url = SITE + PATHS[cur]
+    return f'''<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StyrPro">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StyrPro på iPhone og iPad: busmonitor og GA-test. Fra tavlerum til aflevering.">
+<meta name="twitter:card" content="summary_large_image">'''+('\n'+LD if cur=='forside' else '')
 def head(title, desc, cur):
     def a(href, label, key, cls=''):
         c = ' aria-current="page"' if key==cur else ''
@@ -18,6 +36,7 @@ def head(title, desc, cur):
 <meta name="claude:search" content="Hjemmeside for StyrPro, en iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg fra SmartPro. Mørk forside med animeret bus, iPhone og iPad med app-tegninger, arbejdsgang i fem trin, slutbrugervisning med elpris, fjernadgang via Gira S1, testertilmelding, vejledning, support og privatlivspolitik.">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#07090c">
+{meta(title, desc, cur)}
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v={V}">
 {BOOT if cur=='forside' else ''}
@@ -259,7 +278,7 @@ E404 = '''
 '''
 
 write('index.html','StyrPro · KNX-styring og idriftsættelse','StyrPro er en app til iPhone og iPad til idriftsættelse, test og fejlfinding af KNX-anlæg. Fra SmartPro.','forside',INDEX)
-write('vejledning.html','Vejledning · StyrPro','Sådan kommer du i gang med StyrPro.','vej',VEJ)
-write('support.html','Support · StyrPro','Support til StyrPro.','sup',SUP)
-write('privatliv.html','Privatlivspolitik · StyrPro','Privatlivspolitik for StyrPro.','',PRIV)
+write('vejledning.html','Vejledning · StyrPro','Kom i gang med StyrPro: importér ETS-projektet, forbind til IP-routeren, test gruppeadresserne og lav testprotokollen. Også fjernadgang via Gira S1.','vej',VEJ)
+write('support.html','Support · StyrPro','Hjælp til StyrPro: kontakt, fejlrapport og svar på de mest almindelige spørgsmål om IP-router, tunneler, import og KNX Secure.','sup',SUP)
+write('privatliv.html','Privatlivspolitik · StyrPro','Privatlivspolitik for appen StyrPro og styrpro.dk. Ingen konto, ingen sporing og ingen cookies.','priv',PRIV)
 write('404.html','Siden findes ikke · StyrPro','','',E404.replace('href="/"','href="/"'))

@@ -2,7 +2,7 @@
 // Testertilmelding til StyrPro. Ligger på form.styrpro.dk (Simply webhotel).
 // Sender en mail til test@styrpro.dk via websmtp.simply.com. Gemmer intet, sætter ingen cookies.
 $til   = 'test@styrpro.dk';
-$retur = 'http://styrpro.dk/'; // GitHub sender videre til https, når HTTPS er slået til
+$retur = 'https://styrpro.dk/';
 
 // type=ide: idé eller mangel fra forsiden (kun tekst, mail valgfri, intet autosvar)
 $ide = isset($_POST['type']) && $_POST['type'] === 'ide';
