@@ -3,9 +3,10 @@
 Statisk hjemmeside til StyrPro. Ingen byggetrin, ingen cookies, ingen eksterne skrifttyper.
 
 - Sider: forside, vejledning, support, privatlivspolitik, 404.
-- Header og footer ligger i `_kilde/build.py`. Ret der og kør `python3 _kilde/build.py .` fra denne mappe.
+- Kilden ligger i `_kilde/`: forside.html, vejledning.html, support.html, privatliv.html og bund.html. Ret der, og kør `python3 _kilde/build.py`. Udseendet ligger i `side.css`.
+- Billederne er lavet i 3D (Blender). Skærmene er tegnet efter appen. Ret kun tekst om funktioner, når testerne har dem i den udgivne version.
 - Delingsbilledet til LinkedIn, Facebook mv. er `og.jpg` (1200×630). Meta-tags, canonical og schema.org laves af `build.py`.
-- `robots.txt` og `sitemap.xml` ligger i roden. Kommer der en ny side, så tilføj den i `sitemap.xml` og i `PATHS` i `build.py`.
+- `robots.txt` og `sitemap.xml` ligger i roden. Kommer der en ny side, så tilføj den i `sitemap.xml` og i `SIDER` i `build.py`.
 - Skal hostes fra et offentligt repo med GitHub Pages (GitHub Free kan ikke køre Pages fra et privat repo).
-- Testertilmeldingen og idé-formularen poster til https://form.styrpro.dk/tilmeld.php (Simply webhotel, mappe /form). Kilden ligger i `_form/tilmeld.php`. Den sender en mail til test@styrpro.dk og redirecter tilbage med ?tilmelding=tak eller fejl.
+- Testertilmeldingen poster til https://form.styrpro.dk/tilmeld.php (Simply webhotel, mappe /form). Kilden ligger i `_form/tilmeld.php`. Den sender en mail til test@styrpro.dk og redirecter tilbage med ?tilmelding=tak eller fejl.
 - `tilmeld.php` lægges automatisk op på Simply af `.github/workflows/simply-form.yml`, når filen ændres på main. Det kræver secrets `SIMPLY_FTP_SERVER`, `SIMPLY_FTP_USER` og `SIMPLY_FTP_PASSWORD` (og evt. variablen `SIMPLY_FTP_PATH`, standard `/form/`). Kan også køres manuelt under Actions.

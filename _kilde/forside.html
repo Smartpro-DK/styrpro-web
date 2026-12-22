@@ -1,191 +1,60 @@
-<div id="boot" aria-hidden="true"><div class="bwrap">
-<div class="bbtn"><span class="bled"></span>PROG</div>
-<pre id="blog"></pre>
-<small>Tryk for at springe over</small>
-</div></div>
-<section class="hero">
-<canvas id="bus" aria-hidden="true"></canvas>
-<div class="wrap">
-<div>
-<span class="tag"><i></i>Testversion ude nu i TestFlight</span>
-<h1 data-dec>Fra tavlerum<br>til <span class="hl">aflevering.</span></h1>
-<p class="lead">StyrPro er appen til iPhone og iPad for elektrikere og integratorer, der arbejder med KNX. Vi har selv manglet den ved idriftsættelse. Den finder IP-routeren, læser dit importerede ETS-projekt og tester gruppeadresserne med dig én ad gangen. Når du går, får kunden en protokol som PDF.</p>
-<div class="btns"><a class="btn primary" href="#tester">Bliv tester</a><a class="btn ghost" href="#arbejdsgang">Se arbejdsgangen</a></div>
-<div class="chips"><span>ETS6 · ETS5</span><span>IP-router · X1 · S1</span><span>UDP · TCP</span><span>DPT afkodet</span><span>PDF-protokol</span></div>
-</div>
-<div class="stage" id="stage" aria-hidden="true"><div class="tilt" id="tilt">
-<div class="ipad"><div class="scr">
-<div class="side"><h4>GA-test</h4>
-<div class="gl"><span>1/1/1 Køkken loft</span><i class="g"></i></div>
-<div class="gl sel"><span>1/1/4 Spots</span><i class="r"></i></div>
-<div class="gl"><span>1/2/5 Bad dæmp</span><i class="g"></i></div>
-<div class="gl"><span>2/1/4 Kontor gardin</span><i class="o"></i></div>
-<div class="gl"><span>3/2/7 Stue rumtemp.</span><i class="g"></i></div>
-<div class="gl"><span>3/1/2 Stue setpunkt</span><i></i></div>
-<div class="gl"><span>4/0/1 Elmåler</span><i></i></div>
-<div class="gl"><span>0/0/1 Kaffemaskine</span><i class="r"></i></div>
-</div>
-<div class="main">
-<div class="ip-card"><div class="ip-ga">1/1/4</div><div class="ip-name">Spots</div><small class="ip-path">Lys › Køkken</small><div class="ip-kv"><span>Datapunkttype</span><span>1.001</span></div></div>
-<div class="ip-card"><div class="ip-chips"><span>Til</span><span>Fra</span></div><div class="ip-kv"><span>Status 1/4/4</span><span>Intet svar</span></div></div>
-<div class="ip-card"><div class="ip-kv" style="border:0;margin:0;padding:0"><span>Resultat</span><span style="color:#e5484d">● Virker ikke</span></div><p style="margin:6px 0 0;color:#777">Note: aktor 1.1.7 kanal C. Tjek tilslutning.</p></div>
-</div>
-</div></div>
-<div class="iphone"><div class="ip-scr white">
-<div class="ip-sb"><b>08.17</b><i></i></div>
-<div class="ip-tools"><span class="pause">❚❚</span><span>···</span></div>
-<div class="ip-big">Busmonitor</div>
-<div class="bm" id="rows"></div>
-<div class="bm-foot"><i></i><span id="bmcount">0</span> telegrammer · <span id="bmrate">0,0</span> tlg/s</div>
-__TABS_Busmonitor__
-</div></div>
-<div class="float ok f1">✓ <b>1/1/1</b> Godkendt</div>
-<div class="float t f2">3/2/7 Stue rumtemp. <b>21,5 °C</b></div>
-<div class="float p f3">PROG · 1.1.7 slukket</div>
-</div></div>
-</div>
-</section>
+<main>
+<section class="he"><picture><source media="(max-width:860px)" srcset="mobil.jpg"><img src="hero.jpg" width="2400" height="1290" alt="En underskrevet testprotokol fra StyrPro på en tavlelåge sammen med en telefon, en busklemme og en skruetrækker"></picture>
+<div class="t"><h1>Test og aflevering af KNX-anlæg</h1><p>Gruppeadresserne testes fra telefonen, mens du går rundt i bygningen. Resultatet samles i en testprotokol, som både du og kunden kan skrive under på.</p><p class="k"><a class="b" href="#tester">Bliv tester</a><a href="eksempel-protokol.pdf">Se en protokol (PDF)</a></p></div></section>
 
-<div class="ticker" aria-hidden="true"><div>
-<b>GroupValueWrite</b> 1.1.12 → 1/1/1 <em>Køkken loft</em> Til · <b>GroupValueWrite</b> 1.1.40 → 3/2/7 <em>Stue rumtemp.</em> 21,5 °C · <i>T_Connect</i> 1.1.159 → 1.1.8 · <b>GroupValueWrite</b> 1.3.1 → 4/0/1 <em>Elmåler effekt</em> 2,31 kW · <b>GroupValueRead</b> 1.1.250 → 1/4/1 · <b>GroupValueResponse</b> 1.1.7 → 1/4/1 <em>Køkken loft status</em> Til · <b>GroupValueWrite</b> 1.2.3 → 2/1/4 <em>Kontor gardin</em> Ned · <b>GroupValueWrite</b> 1.1.30 → 0/0/1 <em>Kaffemaskine</em> Tom (igen) · <i>DeviceDescriptor_Read</i> 1.1.159 → 1.1.6 · <b>GroupValueWrite</b> 1.3.9 → 5/0/1 <em>Vind</em> 4,8 m/s · <i>T_Disconnect</i> 1.1.159 → 1.1.8 ·
-</div></div>
+<section class="pr" id="test"><div><h2>Prøv en test</h2><p>Et telegram kan godt være kvitteret på bussen, uden at lampen er tændt. Der kvitteres med et OK, når statustelegrammet er modtaget og passer med det, du sendte. Er der ingen statusadresse, står der Sendt, indtil du har set det virke.</p><p class="k"><button class="b" type="button" id="go">Test 1/0/1</button></p></div>
+<div class="pt"><table><thead><tr><th scope="col">Adresse<th scope="col">Navn<th scope="col">Værdi<th scope="col">Resultat</thead><tbody id="tb" aria-live="polite"></tbody></table></div></section>
 
-<section id="arbejdsgang"><div class="wrap">
-<div class="center rv"><span class="kicker">Arbejdsgangen</span><h2 data-dec>Fem trin. Én telefon.<br>Ingen bærbar på stigen.</h2><p class="sub">Sådan ser en idriftsættelse ud med StyrPro, fra du kommer ind ad døren, til protokollen er sendt.</p></div>
-<div class="flow">
-<ol class="steps2" id="steps">
-<li data-n="1" data-s="0"><h3>Find IP-routeren</h3><p>StyrPro søger på nettet, ligesom Busforbindelser i ETS, og finder IP-routere, IP-interfaces og fx Gira X1 og S1 med ledige tunneler. Hvert projekt husker sin egen IP-router, og appen forbinder selv, når den kender nettet.</p><div class="mob">__M0__</div></li>
-<li data-n="2" data-s="1"><h3>Importér ETS-projektet</h3><p>Eksportér projektet fra ETS, læg <code>.knxproj</code> på telefonen, og importér den i StyrPro. Det virker med ETS6 og ETS5, også med adgangskode. Gruppeadresser, rum, enheder og datapunkttyper kommer med. Mangler en adresse sin DPT, bruges typen fra gruppeobjekterne.</p><div class="mob">__M1__</div></li>
-<li data-n="3" data-s="2"><h3>Test én adresse ad gangen</h3><p>Send og læs, og se statusadressen svare. Marker hver adresse som <b>Godkendt</b>, <b>Virker ikke</b> eller <b>Opfølgning</b>, skriv en note, og tryk Godkend og næste. Centrale funktioner som Sluk alt skal bekræftes først.</p><div class="mob">__M2__</div></li>
-<li data-n="4" data-s="3"><h3>Hold øje med bussen</h3><p>Busmonitoren viser værdier med enhed og navne fra projektet. <code>0C 33</code> bliver til 21,5 °C. Styretelegrammer står i lilla. Eksportér som CSV eller ETS-XML.</p><div class="mob">__M3__</div></li>
-<li data-n="5" data-s="4"><h3>Aflever med protokol</h3><p>Protokollen kommer som PDF med jeres logo, sagsnummer og resultat pr. adresse. Det, der ikke er testet, står der også, så ingen er i tvivl. Plads til underskrift fra både integrator og kunde.</p><div class="mob">__M4__</div></li>
-</ol>
-<div class="pin"><div class="iphone"><div class="screens" id="screens">__S0____S1____S2____S3____S4__</div></div></div>
-</div>
-</div></section>
+<section class="sk" id="arbejdsgang" aria-label="Skærme i appen"><ul tabindex="0">
+<li><img src="foto-gat.jpg" width="900" height="1125" loading="lazy" alt="GA-test af en gardinposition med status OK"><h3>GA-test</h3><p>Læs eller skriv på adressen, og se, hvad der blev sendt, og hvem der svarede. Godkend og gå videre til den næste.</p></li>
+<li><img src="foto-bus.jpg" width="900" height="1125" loading="lazy" alt="Busmonitor med telegrammer fra anlægget"><h3>Busmonitor</h3><p>Telegrammerne står med navn fra ETS-projektet og værdi med enhed. Kan deles til ETS eller som CSV.</p></li>
+<li><img src="foto-sund.jpg" width="900" height="1125" loading="lazy" alt="Sundhedstjek med busbelastning over 5 minutter"><h3>Sundhedstjek</h3><p>Busbelastning, gentagelser og hvem der sender mest. Så ses det, om en føler sender for ofte.</p></li>
+<li><img src="foto-prot.jpg" width="900" height="1125" loading="lazy" alt="Testprotokol med antal testede og godkendte adresser"><h3>Testprotokol</h3><p>Her står det, hvor langt du er. Protokollen deles som PDF eller CSV fra samme skærm.</p></li></ul></section>
 
+<section class="fa" id="fa"><div class="i"><div><h2>Funktionsafprøvning af belysning</h2><p>BR18 kræver, at belysningsanlægget i arbejdsrum og fælles adgangsveje er funktionsafprøvet, før bygningen tages i brug. FA-modulet i StyrPro bruges, når du går rundt med luxmåleren. Du taster målingerne, StyrPro regner dem ud mod kravet, og til sidst laver den rapporten.</p><p>Det kan bruges med og uden KNX. Uden KNX taster du selv projektnavn, adresse, rum og krav. Med KNX kan rummene hentes fra ETS, og PIR og lys kan logges fra bussen.</p><p class="k"><a href="eksempel-fa.pdf">Se en FA-rapport (PDF)</a></p></div><img src="fa.jpg" width="1500" height="1200" loading="lazy" alt="Luxmåler og en FA-rapport fra StyrPro"></div>
+<div class="ar"><ol class="tr">
+<li><h3>Projektet oprettes</h3><p>Projektnavn, adresse og sagsnummer. Derefter luxmåler med kalibreringsdato og forudsætningerne for målingen: ingen dagslys, lyset tændt i mindst 1 time og byggepladslyset slukket. Mangler der noget, bliver rapporten ikke godkendt.</p></li>
+<li><h3>Rum og krav</h3><p>Rummene tastes eller hentes fra ETS. Du taster selv kravet til lux og regelmæssighed fra projektet eller DS/EN 12464-1. Næste rum overtager kravet fra det forrige.</p></li>
+<li><h3>Lux måles</h3><p>Tast rummets længde og bredde, så får du antal punkter, og hvor det første ligger. Når alle punkter er tastet, står middelværdi og regelmæssighed der med det samme.</p></li>
+<li><h3>PIR afprøves</h3><p>Tryk, når du går ind, sidder stille og går ud, og når lyset tænder og slukker. StyrPro regner reaktionstid og eftertid ud. På KNX kan PIR og lys også logges fra bussen.</p></li>
+<li><h3>Dagslysstyring</h3><p>Zonerne ligger under det enkelte rum og måles ved lidt og meget dagslys. Lux må højst afvige 10 % fra det ønskede, og zonen ved vinduet skal dæmpe mest.</p></li>
+<li><h3>Stikprøven</h3><p>Mindst 25 % af rummene af hver type skal måles. StyrPro viser, hvor du mangler. Er der fejl i et rum, skal alle rum af den type måles.</p></li></ol><img src="foto-lux.jpg" width="900" height="1125" loading="lazy" alt="Målinger i lux for Kontor 2.14 i FA-modulet"><img src="foto-pir.jpg" width="900" height="1125" loading="lazy" alt="PIR-test med stopur og målt eftertid"></div></section>
 
-<section class="stats"><div class="wrap">
-<div class="snum rv"><b data-to="408">0</b><span>gruppeadresser</span></div>
-<div class="snum rv"><b data-to="75">0</b><span>enheder</span></div>
-<div class="snum rv"><b data-to="17">0</b><span>rum</span></div>
-<div class="snum rv"><b data-to="0">0</b><span>bærbare på stigen</span></div>
-<p class="rv">Hver testversion bliver prøvet på et rigtigt hus med rigtige aktorer, før den kommer ud til jer.</p>
-</div></section>
-<section id="funktioner" style="padding-top:40px"><div class="wrap">
-<div class="rv"><span class="kicker">Værktøjskassen</span><h2 data-dec>Det hele, der hvor du står.</h2><p class="sub">Testversionen bliver løbende forbedret. Det her kan den nu. Mangler du noget, eller har du en idé, så <a href="#ideform" id="ideopen">skriv til os</a>.</p>
-<div id="idestatus" class="note" role="status" hidden></div>
-<form id="ideform" class="ideform" method="post" action="https://form.styrpro.dk/tilmeld.php" hidden>
-<input type="hidden" name="type" value="ide"><input type="hidden" name="t" class="tnow">
-<div class="field"><label for="i-note">Din idé eller det, du mangler</label><textarea id="i-note" name="note" rows="4" required></textarea></div>
-<div class="row2"><div class="field"><label for="i-navn">Navn (valgfrit)</label><input id="i-navn" name="navn" autocomplete="name"></div>
-<div class="field"><label for="i-mail">Mail, hvis vi må svare (valgfrit)</label><input id="i-mail" name="mail" type="email" autocomplete="email"></div></div>
-<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
-<button class="btn primary" type="submit">Send til os</button>
-<p class="fine">Beskeden bliver sendt til os som en mail og bliver ikke gemt på siden.</p>
-</form></div>
-<div class="bento">
-<div class="tile w4 rv"><div class="glow"></div><span class="ico">L_Data.ind</span><h3>Busmonitor, der taler dansk</h3><p>Afkodede værdier for de almindelige datapunkttyper, fra 1-bit til energi og tid. Filtrér på adresse, afsender, telegramtype eller gentagelser, og se tlg/s, når nogen har lavet en løkke.</p><div class="big" id="bigval">21,5 °C</div></div>
-<div class="tile w2 rv"><span class="ico">PROG</span><h3>Prog-mode med kontrol</h3><p>Find enheder i programmeringstilstand og slå den fra. StyrPro spørger bussen bagefter, ligesom ETS, så du ved, at LED'en faktisk er slukket.</p></div>
-<div class="tile w3 rv"><span class="ico">1.1.*</span><h3>Linjescan</h3><p>Se hvem der svarer, hvem der mangler, og hvem der svarer uden at være i projektet. Sovende RF-enheder bliver ikke regnet som fejl.</p><div class="lscan"><span>1.1.1</span><span>1.1.2</span><span>1.1.3</span><span class="n">1.1.4</span><span>1.1.5</span><span>1.1.6</span><span>1.1.7</span><span class="rf">1.2.1 RF</span><span>1.1.9</span><span class="n">1.1.10</span><span>1.1.11</span></div></div>
-<div class="tile w3 rv"><span class="ico">Enheder</span><h3>Genstart, master reset og fysisk adresse</h3><p>Læs serienummer og firmware, genstart en aktor eller nulstil den helt. Programmér fysisk adresse på en enhed i programmeringstilstand.</p></div>
-<div class="tile rv"><span class="ico">iPad</span><h3>Stor skærm</h3><p>Liste og detalje side om side, og busmonitor med kolonner.</p></div>
-<div class="tile rv"><span class="ico">Demo</span><h3>Demohus</h3><p>En simuleret IP-router med enheder, så du kan prøve alt i sofaen.</p></div>
-<div class="tile rv"><span class="ico">Fejl</span><h3>Rapportér fejl</h3><p>Version, forbindelse og de sidste 200 telegrammer følger med.</p></div>
-<div class="tile w3 later rv"><span class="ico">Senere</span><h3>KNX Secure</h3><p>IP Secure og Data Secure er det næste store stykke arbejde.</p></div>
-<div class="tile w3 later rv"><span class="ico">Senere</span><h3>Flere sprog</h3><p>Dansk først. Engelsk derefter, og svensk og norsk når der er brug for det.</p></div>
-</div>
-</div></section>
+<section class="af"><img src="makro.jpg" width="1500" height="1000" loading="lazy" alt="Kundens underskrift nederst på protokollen"><div><h2>Dokumentation</h2><p>Alt ligger på telefonen og kan sendes til kunden eller byggeledelsen med det samme.</p>
+<dl><dt>Testprotokol for KNX</dt><dd>PDF med dit logo og et resultat for hver gruppeadresse. Det, der ikke er testet, står der også.</dd><dt>FA-rapport for belysning</dt><dd>PDF med samlet resultat, luxmåler, forudsætninger og alle målepunkter rum for rum.</dd><dt>Listen over det, der mangler</dt><dd>Fejl og opfølgning med dine noter. Næste gang viser du kun dem.</dd></dl><p>Begge dele kan også sendes som CSV til Excel, og der er plads til underskrift fra dig og modtageren.</p></div></section>
 
-
-<div class="mega" aria-hidden="true"><div id="mega"><span>GroupValueWrite</span><b>21,5 °C</b><span>L_Data.ind</span><b>Godkendt</b><span>T_Connect</span><b>PROG</b><span>1/1/1</span><b>Til</b><span>GroupValueWrite</span><b>21,5 °C</b><span>L_Data.ind</span><b>Godkendt</b></div></div>
-<section class="home" id="slutbruger"><div class="wrap two">
-<div class="rv">
-<span class="kicker">Slutbrugervisning <span class="exp">Kommer i version 2</span></span>
-<h2 data-dec>Når du er gået,<br>skal kunden også kunne noget.</h2>
-<p class="sub">StyrPro kan lave en enkel betjening ud fra ETS-projektet. Rum og funktioner findes ud fra gruppeadresserne, og du skal ikke tegne noget selv.</p>
-<ul class="list">
-<li><b>Lys, dæmp, gardin og temperatur</b> rum for rum, sorteret efter etage.</li>
-<li><b>Elpris i kvarterer</b> for DK1 og DK2, med eller uden moms, og de billigste 3 timer markeret.</li>
-<li><b>Forbrug fra KNX-energimåleren</b> med kr. pr. time nu, i dag og i går, og hvornår det er billigst at starte opvaskeren.</li>
-<li><b>Grafer</b> over temperatur og målinger de seneste 14 dage.</li>
-<li><b>Egen baggrund</b>, farveforløb eller billede fra Fotos.</li>
-</ul>
-<p style="color:#6f8296;font-size:14px;margin-top:18px">Prøv at trykke på rummene.</p>
-</div>
-<div class="rv" style="display:flex;justify-content:center">
-<div class="iphone"><div class="ip-scr green">
-<div class="ip-sb"><b>18.02</b><i></i></div>
-<div class="vh"><span>✕</span><span>◐</span></div>
-<div class="vg" id="greet">God aften</div>
-<div class="vt">Villa Solbakken</div>
-<div class="vc">Forbundet</div>
-<div class="glass"><div class="gt"><span>⚡ Elpris</span><span>DK2 · m. moms</span></div><div class="bars" id="bars"></div><small id="cheap">Billigste 3 timer: 01-04</small></div>
-<div class="vpills" id="pills"><span class="on" data-f="">Alle</span><span data-f="s">Stueplan</span><span data-f="1">1. sal</span><span data-f="u">Ude</span></div>
-<div class="vtiles" id="tiles"><div data-f="s" data-n="3"><b>Stue</b><small>3 lys</small></div><div class="lit" data-f="s" data-n="4"><b>Køkken</b><small>4 lys · tændt</small></div><div data-f="s" data-n="1"><b>Forgang</b><small>1 lys</small></div><div data-f="1" data-t="1"><b>Bad</b><small>22,4 °C</small></div><div data-f="1" data-n="2" hidden><b>Soveværelse</b><small>2 lys</small></div><div data-f="1" data-n="1" hidden><b>Kontor</b><small>1 lys</small></div><div data-f="u" data-n="2" hidden><b>Terrasse</b><small>2 lys</small></div><div data-f="u" data-n="1" hidden><b>Carport</b><small>1 lys</small></div></div>
-</div></div>
-</div>
-</div></section>
-
-<section id="fjernadgang"><div class="wrap">
-<div class="center rv"><span class="kicker">Fjernadgang</span><h2 data-dec>Fejlfind fra kontoret.</h2><p class="sub">Det virker allerede i dag. Sidder der en Gira S1 i anlægget, går StyrPro ind via S1's VPN og forbinder til IP-routeren, som om du stod i tavlerummet. Kan IP-routeren TCP, tåler forbindelsen forsinkelsen bedre.</p></div>
-<div class="vpn rv">
-<div class="wire"><i></i><i></i><i></i></div>
-<div class="node"><div class="box"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>StyrPro</b><br><small>OpenVPN Connect</small></div>
-<div class="node"><div class="box"><svg viewBox="0 0 24 24"><path d="M3 15a9 9 0 0 1 18 0"/><path d="M7 15a5 5 0 0 1 10 0"/><circle cx="12" cy="15" r="1.5"/></svg></div><b>Gira S1</b><br><small>VPN</small></div>
-<div class="node"><div class="box"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h2"/></svg></div><b>IP-router</b><br><small>192.168.1.50:3671</small></div>
-<div class="node"><div class="box"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/><path d="M6 8v8M12 8v8M18 8v8"/></svg></div><b>KNX TP</b><br><small>linje 1.1</small></div>
-</div>
-<p class="center" style="color:#6f8296;font-size:14px;margin-top:30px">Se <a href="vejledning.html#fjernadgang">vejledningen</a> for opsætning.</p>
-</div></section>
-
-<section class="tester" id="tester"><div class="wrap">
-<div class="center rv"><span class="kicker">TestFlight</span><h2 data-dec>Vær med fra starten.</h2><p class="sub">StyrPro skal testes af folk, der arbejder med KNX til daglig. Har du KNX i dit eget hus og adgang til ETS-projektet, er du også velkommen. Der er en version klar nu, og nye versioner kommer automatisk.</p></div>
-<div class="tcard rv">
-<div class="l">
-<h3 style="font-size:26px;margin:0;letter-spacing:-.02em">Sådan gør du</h3>
-<ol class="steps">
-<li>Udfyld formularen og tryk Tilmeld. Du får linket til testversionen med det samme, både på siden og på mail.</li>
-<li>Hent Apples app TestFlight fra App Store, og åbn linket på din iPhone eller iPad.</li>
-<li>Brug appen på en rigtig opgave, og fortæl os, hvad der driller.</li>
-</ol>
-<h3 style="font-size:20px;margin:8px 0 10px">Det skal du bruge</h3>
-<ul class="need">
-<li>iPhone eller iPad med iOS 17 eller nyere.</li>
-<li>En KNX IP-router eller et IP-interface på samme net som telefonen, eller adgang via Gira S1.</li>
-<li>ETS-projektet som .knxproj fra ETS6 eller ETS5.</li>
-<li>StyrPro erstatter ikke ETS. Parametre og download laver du stadig i ETS.</li>
-</ul>
-<p style="color:#6f8296;font-size:14px;margin:6px 0 0">Under testen er alt gratis. Der kommer senere en gratis udgave og et Pro-abonnement.</p>
-</div>
-<div class="r">
-<form id="testform" method="post" action="https://form.styrpro.dk/tilmeld.php">
-<div id="formstatus" class="note" role="status" hidden></div>
-<div class="row2"><div class="field"><label for="f-navn">Navn</label><input id="f-navn" name="navn" required autocomplete="name"></div>
-<div class="field"><label for="f-mail">Mail</label><input id="f-mail" name="mail" type="email" required autocomplete="email"></div></div>
-<div class="row2"><div class="field"><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization"></div>
-<div class="field"><label for="f-enhed">Enhed</label><select id="f-enhed" name="enhed"><option>iPhone</option><option>iPad</option><option>Begge</option></select></div></div>
-<div class="row2"><div class="field"><label for="f-gw">IP-router (fabrikat og model)</label><input id="f-gw" name="gateway"></div>
-<div class="field"><label for="f-ets">ETS-version</label><select id="f-ets" name="ets"><option>ETS6</option><option>ETS5</option><option>Begge</option><option>Andet / ingen</option></select></div></div>
-<div class="field"><label for="f-note">Andet, vi skal vide</label><textarea id="f-note" name="note" rows="3"></textarea></div>
-<p style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></p>
-<input type="hidden" name="t" id="tstart">
-<button class="btn primary" type="submit">Tilmeld mig som tester</button>
-<p class="fine">Oplysningerne bliver sendt til os som en mail og bliver ikke gemt på siden. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
-</form>
-</div>
-</div>
-</div></section>
-
-<section class="smartpro"><div class="wrap two">
-<div class="rv">
-<span class="kicker">Bag StyrPro</span>
-<h2 data-dec>Lavet af en integrator.</h2>
-<p class="sub">Jeg hedder Jan Roed og har SmartPro. Første gang, jeg arbejdede med EIB, var i 1996. Jeg læste til installatør, og min vejleder ville have afgangsprojektet lavet med EIB på Finger D i Kastrup Lufthavn. Så jeg fik fat i Siemens, blev introduceret til systemet og projekterede det.</p>
-<p class="sub" style="margin-top:14px">Siden 2002 har jeg arbejdet med bygningsautomation på fuld tid. Jeg programmerer og idriftsætter KNX og DALI i boliger, erhverv, offentlige bygninger og industri, og jeg underviser som certificeret KNX Tutor.</p>
-<p class="sub" style="margin-top:14px">StyrPro er det værktøj, jeg selv har manglet. Når den er god nok til mine egne opgaver, er den klar til dine.</p>
-<p style="margin-top:28px"><a class="btn ghost" href="https://smartpro.dk">Besøg smartpro.dk</a></p>
-</div>
-<div class="rv"><div class="facts"><div><b>1996</b>første EIB-projekt</div><div><b>2002</b>fuld tid med automation</div><div><b>Tutor</b>KNX-kurser og certificering</div></div>
-<p style="color:#8b98a6;margin-top:20px">Har du et projekt, der skal programmeres, idriftsættes eller fejlfindes, så skriv eller ring til SmartPro.</p></div>
-</div></section>
+<section class="me"><h2>Øvrige funktioner</h2><dl>
+<div><dt>Find IP-routeren</dt><dd>Søger på netværket som i ETS og finder også Gira X1 og S1.</dd></div>
+<div><dt>Projektet fra ETS</dt><dd>Åbn .knxproj fra ETS5 eller ETS6, også med adgangskode.</dd></div>
+<div><dt>Linjescan</dt><dd>Hvem svarer, hvem mangler, og hvem er ikke i projektet?</dd></div>
+<div><dt>Beskyttede adresser</dt><dd>Marker brand og ventilation, så spørger testen først.</dd></div>
+<div><dt>Fjernadgang via Gira S1</dt><dd>Fejlfind fra kontoret. <a href="vejledning.html#fjernadgang">Sådan gør du</a></dd></div>
+<div><dt>Rum</dt><dd>Betjening af lys, gardiner og varme rum for rum. <a href="visualisering.html">Se hvordan</a></dd></div></dl>
+<p>StyrPro erstatter ikke ETS. Parametre og download laver du stadig dér. KNX Secure er ikke understøttet endnu.</p></section>
+<section id="tester"><div><h2>Bliv tester</h2><p>Udfyld formularen, så får du linket med det samme. Hent Apples app TestFlight, og åbn linket på din iPhone eller iPad. Nye versioner kommer automatisk.</p><ul><li>iPhone eller iPad med iOS 17 eller nyere</li><li>KNX IP-router på samme netværk eller adgang via Gira S1</li><li>ETS-projektet som .knxproj</li><li>Til FA af belysning er luxmåler nok. Der kræves hverken KNX eller ETS.</li></ul><p>Under testen er alt gratis. Senere kommer der en gratis udgave og et Pro-abonnement.</p></div>
+<form id="testform" method="post" action="https://form.styrpro.dk/tilmeld.php"><p id="formstatus" class="w" role="status" hidden></p>
+<label for="f-navn">Navn<input id="f-navn" name="navn" required autocomplete="name"></label><label for="f-mail">Mail<input id="f-mail" name="mail" type="email" required autocomplete="email"></label><label for="f-firma">Firma (valgfrit)<input id="f-firma" name="firma" autocomplete="organization"></label><label for="f-enhed">Enhed<select id="f-enhed" name="enhed"><option>iPhone</option><option>iPad</option><option>Begge</option></select></label><label for="f-gw">IP-router (fabrikat og model)<input id="f-gw" name="gateway"></label><label for="f-ets">ETS-version<select id="f-ets" name="ets"><option>ETS6</option><option>ETS5</option><option>Begge</option><option>Andet / ingen</option></select></label><label class="w" for="f-note">Andet, vi skal vide<textarea id="f-note" name="note" rows="3"></textarea></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Hjemmeside<input name="hjemmeside" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" id="tstart"><div class="w"><button class="b" type="submit">Tilmeld mig som tester</button></div><p class="w">Oplysningerne bliver sendt til os som en mail og bliver ikke gemt på siden. <a href="privatliv.html">Privatlivspolitik</a></p></form></section>
+<section class="om"><h2>Lavet af en, der selv idriftsætter KNX</h2><div><p>Jeg hedder Jan Roed og har SmartPro. Mit første projekt med EIB var i 1996. Jeg læste til installatør, og min vejleder ville have afgangsprojektet lavet med EIB på Finger D i Kastrup Lufthavn.</p><p>Siden 2002 har jeg arbejdet med bygningsautomation på fuld tid, og jeg underviser som certificeret KNX Tutor. StyrPro er det værktøj, jeg selv har manglet.</p><p><a href="https://smartpro.dk">Besøg smartpro.dk</a></p></div></section>
+</main>
+<script>{const s=document.getElementById('formstatus'),q=location.search;document.getElementById('tstart').value=Date.now();
+if(/tilmelding=tak/.test(q)){s.hidden=false;s.innerHTML='<b>Tak for tilmeldingen.</b> Sådan kommer du i gang:<ol><li>Hent <a href="https://apps.apple.com/dk/app/testflight/id899247664">TestFlight</a> fra App Store.</li><li>Åbn <a href="https://testflight.apple.com/join/hq24UJw7">testflight.apple.com/join/hq24UJw7</a> på din iPhone eller iPad.</li></ol>Linket er også sendt til dig på mail.'}
+if(/tilmelding=/.test(q))addEventListener('load',()=>setTimeout(()=>s.scrollIntoView({block:'center'}),400));
+if(/tilmelding=fejl/.test(q)){s.hidden=false;s.textContent='Tilmeldingen gik ikke igennem. Tjek navn og mail, eller skriv til support@styrpro.dk.'}}
+{
+const R=[['1/0/1','Stue loft til/fra','Til',[['Sendt. Status er ikke modtaget endnu.',900],['ok','OK','Status 1/0/2: Til']]],
+['1/0/3','Stue loft lysstyrke','60 %',[['Sendt, lampen dæmper op',700],['Status 38 %, dæmper stadig',1500],['ok','OK','Status 1/0/4: 60 %']]],
+['1/0/20','Carport lys til/fra','Til',[['Sendt. Status er ikke modtaget endnu.',1300],['se','Sendt','Ingen statusadresse. Tændte lampen?','?']]],
+['2/0/3','Stue gardin position','100 %',[['Sendt, gardinet kører',900],['Status 45 %, kører stadig',1900],['ok','OK','Status 2/0/4: 100 %']]],
+['2/0/5','Soveværelse gardin op/ned','Ned',[['Sendt. Status er ikke modtaget endnu.',1200],['se','Sendt','Kørte gardinet ned?','?']]],
+['3/0/1','Stue rumtemperatur','21,5 °C',[['Læser',800],['ok','OK','Svar fra 1.1.40']]]];
+const tb=document.getElementById('tb'),go=document.getElementById('go');let n=0;
+const byg=()=>{n=0;tb.innerHTML=R.map(r=>`<tr><td>${r[0]}<td>${r[1]}<td><td class="se">Ikke testet`).join('');go.disabled=false;go.textContent='Test '+R[0][0]};
+const vent=ms=>new Promise(f=>setTimeout(f,ms));
+const naeste=()=>{n++;go.disabled=false;go.textContent=n<R.length?'Test '+R[n][0]:'Start forfra'};
+go.onclick=async()=>{if(n>=R.length)return byg();const r=R[n],tr=tb.rows[n],c=tr.cells[3];go.disabled=true;go.textContent='Tester '+r[0];tr.className='nu';tr.cells[2].textContent=r[2];
+for(const s of r[3]){if(s.length===2){c.className='';c.innerHTML=`<small>${s[0]}</small>`;await vent(s[1])}else{c.innerHTML=`<span class="r ${s[0]}">${s[1]}</span><small>${s[2]}</small>`;
+if(s[3]){go.textContent='Svar i listen';const j=document.createElement('button'),k=document.createElement('button');j.type=k.type='button';j.className=k.className='s';j.textContent='Ja, det virker';k.textContent='Nej';c.append(j,k);
+const v=await new Promise(f=>{j.onclick=()=>f(1);k.onclick=()=>f(0)});c.innerHTML=v?'<span class="r ok">OK</span><small>Set virke på stedet</small>':`<span class="r fe">Virker ikke</span><small>${n===4?'Kører modsat. Byt op og ned i aktoren.':'Tjek udgang og sikring.'}</small>`;go.focus({preventScroll:true})}}}
+tr.className='';naeste()};byg();
+}</script>

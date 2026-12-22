@@ -1,42 +1,25 @@
 <!DOCTYPE html>
-<html lang="da">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vejledning · StyrPro</title>
-<meta name="claude:search" content="Hjemmeside for StyrPro, en iPhone- og iPad-app til idriftsættelse og test af KNX-anlæg fra SmartPro. Mørk forside med animeret bus, iPhone og iPad med app-tegninger, arbejdsgang i fem trin, slutbrugervisning med elpris, fjernadgang via Gira S1, testertilmelding, vejledning, support og privatlivspolitik.">
-<meta name="description" content="Kom i gang med StyrPro: importér ETS-projektet, forbind til IP-routeren, test gruppeadresserne og lav testprotokollen. Også fjernadgang via Gira S1.">
-<meta name="theme-color" content="#07090c">
+<meta name="description" content="Kom i gang med StyrPro: importér ETS-projektet, forbind til IP-routeren, test gruppeadresserne og lav testprotokollen. Også FA af belysning og fjernadgang via Gira S1.">
 <link rel="canonical" href="https://styrpro.dk/vejledning.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="StyrPro">
-<meta property="og:locale" content="da_DK">
-<meta property="og:title" content="Vejledning · StyrPro">
-<meta property="og:description" content="Kom i gang med StyrPro: importér ETS-projektet, forbind til IP-routeren, test gruppeadresserne og lav testprotokollen. Også fjernadgang via Gira S1.">
-<meta property="og:url" content="https://styrpro.dk/vejledning.html">
-<meta property="og:image" content="https://styrpro.dk/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="StyrPro på iPhone og iPad: busmonitor og GA-test. Fra tavlerum til aflevering.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=17">
-
-</head>
-<body class="sub-page">
-<header class="top" id="top"><div class="wrap">
-<span class="logo"><button class="led" id="logoled" type="button" title="Prog-LED. Prøv at trykke." aria-label="Prog-LED"></button><a href="./">StyrPro</a></span>
-<nav><a href="./#arbejdsgang" class="hide-s">Sådan virker den</a><a href="vejledning.html" aria-current="page">Vejledning</a><a href="support.html" class="hide-s">Support</a><a href="./#tester" class="cta">Bliv tester</a></nav>
-</div></header>
-
-<div class="page-head"><div class="wrap"><h1>Vejledning</h1><p>Kom i gang med StyrPro. Vejledningen bliver udbygget, efterhånden som appen bliver færdig.</p></div></div>
-<section class="paper"><div class="wrap prose">
-<p class="note">StyrPro er under udvikling. Det, der står her, beskriver første testversion og kan ændre sig undervejs.</p>
+<meta property="og:type" content="website"><meta property="og:site_name" content="StyrPro"><meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Vejledning · StyrPro"><meta property="og:description" content="Kom i gang med StyrPro: importér ETS-projektet, forbind til IP-routeren, test gruppeadresserne og lav testprotokollen. Også FA af belysning og fjernadgang via Gira S1."><meta property="og:url" content="https://styrpro.dk/vejledning.html">
+<meta property="og:image" content="https://styrpro.dk/og.jpg?v=18"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Testprotokol fra StyrPro sammen med en telefon og en busklemme"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="side.css?v=18">
+</head><body>
+<header class="top"><b><a href="./">StyrPro</a></b><nav aria-label="Menu"><a href="./#test">Test</a><a href="./#fa">FA af belysning</a><a href="vejledning.html" aria-current=page>Vejledning</a><a href="support.html">Support</a></nav></header>
+<main><div class="ph"><h1>Vejledning</h1><p>Kom i gang med StyrPro. Vejledningen bliver udbygget, efterhånden som appen bliver færdig.</p></div>
+<div class="pro">
+<p class="note">StyrPro er under udvikling. Det, der står her, kan ændre sig undervejs.</p>
 <h2>1. Før du starter</h2>
 <ul>
 <li>iPhone eller iPad med iOS/iPadOS 17 eller nyere.</li>
-<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen, eller adgang via VPN (se afsnit 8).</li>
-<li>Projektet eksporteret fra ETS6 eller ETS5 som .knxproj.</li>
+<li>En KNX IP-router eller et IP-interface på samme netværk som telefonen, eller adgang via VPN (se afsnit 9).</li>
+<li>Til FA af belysning er en luxmåler nok (se afsnit 8).</li>
+<li>Til KNX: projektet eksporteret fra ETS6 eller ETS5 som .knxproj.</li>
 <li>Er projektet beskyttet med adgangskode i ETS, spørger StyrPro efter den ved import. Adgangskoden gemmes i nøgleringen på telefonen, så projektet kan åbnes igen næste gang.</li>
 </ul>
 <h2>2. Importér ETS-projektet</h2>
@@ -60,6 +43,7 @@
 <ul>
 <li>Vælg en adresse under GA-test, og send en værdi eller læs den aktuelle status. Værdien vises med enhed ud fra datapunkttypen.</li>
 <li>Efter en skrivning tjekker StyrPro statusadressen, hvis der er en. Statusadressen gættes ud fra navnet og gruppeobjekterne, og du kan selv vælge en anden.</li>
+<li><strong>OK</strong> betyder, at der er kommet svar eller status fra bussen, eller at du selv har set det virke. Er telegrammet kun kvitteret, står der <strong>Sendt</strong>.</li>
 <li>Giv adressen en vurdering: <strong>Godkendt</strong>, <strong>Virker ikke</strong> eller <strong>Opfølgning</strong>, og skriv en note. Med <strong>Godkend og næste</strong> går du videre til næste adresse i listen.</li>
 <li>Centrale funktioner som "Sluk alt" skal bekræftes, før StyrPro sender første gang.</li>
 <li>Filtrér på status, rum eller hovedgruppe, så du kan arbejde etage for etage. Filtret Opfølgning giver dig listen over det, du skal tilbage til.</li>
@@ -81,7 +65,18 @@
 <h2>7. Testprotokol</h2>
 <p>Når testen er færdig, laver StyrPro en protokol som PDF med jeres logo, anlæg, kunde, sagsnummer, dato, hvem der har testet, og resultatet pr. adresse med noter. Alle adresser kommer med, også dem der ikke er testet, så det er tydeligt, hvad der mangler. Der er felt til underskrift fra både integrator og kunde. Resultaterne kan også hentes som CSV.</p>
 <p>Firmanavn, adresse, CVR og logo indstilles én gang under Indstillinger (tandhjulet på Oversigt).</p>
-<h2 id="fjernadgang">8. Fjernadgang via Gira S1</h2>
+<h2 id="fa">8. FA af belysning</h2>
+<p>FA-modulet kan bruges uden KNX. Der skal hverken være ETS-projekt eller IP-router, kun en luxmåler.</p>
+<ol>
+<li>Tryk <strong>Nyt FA-projekt</strong>, og tast navn, adresse og sagsnummer. Vælg derefter anlæg: DALI, KNX, KNX + DALI eller Andet.</li>
+<li>Tast luxmålerens model, kalibreringsdato og kalibreringssted, og sæt hak ved forudsætningerne: ingen dagslys, lyset tændt i mindst 1 time og byggepladslyset slukket.</li>
+<li>Tilføj rummene, og tast kravet til lux og regelmæssighed. Er der åbnet et ETS-projekt, kan rummene hentes derfra.</li>
+<li>Tast rummets mål, så får du antal målepunkter. Tast derefter målingerne.</li>
+<li>Afprøv PIR og dagslysstyring i de rum, hvor det er monteret. Zonerne til dagslysstyring ligger under det enkelte rum.</li>
+<li>Tryk <strong>Lav FA-rapport</strong>, og del den som PDF. Målingerne kan også sendes som CSV.</li>
+</ol>
+<p>Se en <a href="eksempel-fa.pdf">FA-rapport som eksempel</a>. Tallene i den er opdigtede.</p>
+<h2 id="fjernadgang">9. Fjernadgang via Gira S1</h2>
 <p>Sidder der en Gira S1 i anlægget, kan du bruge StyrPro hjemmefra eller fra kontoret. S1 laver en VPN-forbindelse ind i kundens netværk, og så forbinder StyrPro til IP-routeren, præcis som hvis du stod i tavlerummet.</p>
 <h3>Det skal du bruge</h3>
 <ul>
@@ -112,13 +107,7 @@
 <li>Appen forbinder med tunneling, også til en IP-router. Ren routing (multicast) kommer senere.</li>
 <li>Appen findes kun på dansk indtil videre.</li>
 </ul>
-</div></section>
-<footer><div class="wrap">
-<div>StyrPro er udviklet af <a href="https://smartpro.dk">SmartPro ApS</a>, Herfølge. CVR 42953466.<br>
-<a href="vejledning.html">Vejledning</a> · <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:support@styrpro.dk">support@styrpro.dk</a>
-<div class="legal">KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira, Gira X1 og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</div></div>
-<button class="prog" id="prog" type="button" title="Tryk på prog-knappen" aria-label="Prog-knap"><span class="pled"></span>PROG</button>
-</div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=17"></script>
+</div></main>
+<footer><a href="vejledning.html">Vejledning</a><a href="support.html">Support</a><a href="privatliv.html">Privatlivspolitik</a><a href="mailto:support@styrpro.dk">support@styrpro.dk</a><p>StyrPro er udviklet af SmartPro ApS, Herfølge, CVR 42953466. Billederne er lavet i 3D, og skærmene er tegnet efter appen. Villa Solbakken og tallene er eksempler. KNX er et registreret varemærke tilhørende KNX Association. StyrPro er ikke tilknyttet eller godkendt af KNX Association. ETS er et produkt fra KNX Association. Gira, Gira X1 og Gira S1 er varemærker tilhørende Gira Giersiepen GmbH &amp; Co. KG. iPhone og iPad er varemærker tilhørende Apple Inc.</p></footer>
+
 </body></html>
