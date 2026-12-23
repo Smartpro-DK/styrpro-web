@@ -1,7 +1,7 @@
 """Bygger styrpro.dk: python3 _kilde/build.py (fra roden af repoet)."""
 import pathlib
 K = pathlib.Path(__file__).parent; UD = K.parent
-V = '18'  # hæv ved ændring i side.css
+V = '19'  # hæv ved ændring i side.css
 SITE = 'https://styrpro.dk/'
 SIDER = {  # fil: (titel, beskrivelse)
  'index.html': ('StyrPro · Test og aflevering af KNX-anlæg', 'StyrPro er en app til iPhone og iPad til test og aflevering af KNX-anlæg. Test gruppeadresserne, lav testprotokollen og funktionsafprøv belysningen, også uden KNX.'),

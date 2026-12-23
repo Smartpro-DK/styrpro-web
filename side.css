@@ -1,5 +1,5 @@
 @font-face{font-family:SG;src:url(sg.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{color-scheme:light;--ink:#15191a;--mut:#4c5553;--sand:#dfe3e1;--am:#f2a93b;--ok:#13794c;--fejl:#c0262d;--g:max(5vw,20px)}
+:root{color-scheme:light;--ink:#15191a;--mut:#4c5553;--sand:#dfe3e1;--am:#f2a93b;--ok:#13794c;--fejl:#c0262d;--g:max(5vw,20px,calc((100vw - 1560px)/2))}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 SG,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}h1,h2{font-weight:600;letter-spacing:-.032em;line-height:1.05;text-wrap:balance}h2{font-size:clamp(31px,3.7vw,54px)}h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
@@ -29,3 +29,9 @@ footer{padding:26px var(--g) 40px;font-size:14px;color:var(--mut);border-top:1px
 .pro .note{padding:16px 20px;background:var(--sand);border-radius:6px;margin-bottom:44px}.pro details{border-top:1px solid #cdd3d0}.pro details:last-of-type{border-bottom:1px solid #cdd3d0}.pro summary{padding:16px 0;font-weight:600;cursor:pointer}.pro details p{padding:0 0 18px;color:var(--mut)}
 [aria-current]{text-decoration:underline!important}#formstatus{font-size:17px;color:var(--ink)}#formstatus ol{padding-left:1.3em;margin:8px 0}
 @media(max-width:860px){.top nav{gap:18px;font-size:16px}}
+
+/* Kompakt top og roligere bredder på store skærme */
+@media(min-width:861px){.he{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(36px,4.5vw,84px);align-items:center;background:var(--sand);padding:clamp(36px,3.4vw,60px) var(--g)}.he .t{position:static;order:-1;width:auto}.he h1{font-size:clamp(38px,3.6vw,60px)}.he .t p{max-width:32em;margin-top:16px}.he .t h1+p{font-size:clamp(19px,1.45vw,22px);line-height:1.45;margin-top:22px}.he .t .k{margin-top:28px}.he picture img{height:auto;aspect-ratio:1.42;object-position:88% 50%}
+.sk ul{padding:0 var(--g);gap:clamp(20px,2.2vw,36px)}.sk li h3,.sk li p{padding:0!important}.pr{padding-block:clamp(56px,5vw,90px)}.sk{padding-bottom:clamp(56px,5vw,90px)}h2{font-size:clamp(29px,2.7vw,44px)}
+.fa .i img,.af img{height:0;min-height:100%}.fa .i,.af{min-height:460px}.fa .i>div,.af>div{padding-block:clamp(44px,4vw,68px)}.me,#tester,.om{padding-block:clamp(56px,5vw,90px)}}
+@media(min-width:1800px){.ar{padding:0 var(--g);gap:32px;padding-top:64px}.ar .tr{padding:0 32px 0 0}.ar img{height:auto;aspect-ratio:4/5}}
