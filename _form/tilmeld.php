@@ -124,7 +124,6 @@ $svar = "Hej\n\n"
   . "Sådan kommer du i gang:\n"
   . "1. Hent appen TestFlight fra App Store: $app\n"
   . "2. Åbn dette link på din iPhone eller iPad: $tf\n\n"
-  . "Står der, at testen ikke tager imod testere endnu, venter vi stadig på Apples godkendelse af testversionen. Prøv igen om et par dage.\n\n"
   . "Fejl og forslag kan du sende direkte fra TestFlight eller skrive til support@styrpro.dk.\n\n"
   . "Med venlig hilsen\nJan Roed\nSmartPro ApS\nhttps://styrpro.dk\n";
 $emne2 = '=?UTF-8?B?' . base64_encode('Dit link til StyrPro i TestFlight') . '?=';
